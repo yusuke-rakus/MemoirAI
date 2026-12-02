@@ -157,9 +157,8 @@ export const NewDiaryView = () => {
         console.error("Failed to clear draft after saving diary", error);
         toast.error("日記は保存しましたが、下書きを削除できませんでした。");
       }
-      navigate(`${PATHS.diaries.path}/${dateKey}`, {
-        state: { diarySaved: true },
-      });
+      toast.success("日記を作成しました🎊");
+      navigate(`${PATHS.diaries.path}/${dateKey}`);
     } finally {
       savePending.current = false;
       setIsFinishing(false);
@@ -340,7 +339,6 @@ export const NewDiaryView = () => {
             </p>
           )}
           <p aria-live="polite" className="text-sm text-muted-foreground">
-            {draftStatus === "saved" && "下書きをこのブラウザに保存しました。"}
             {draftStatus === "error" &&
               "下書きの保存状態を確認できませんでした。"}
           </p>
