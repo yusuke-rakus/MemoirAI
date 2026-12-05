@@ -16,7 +16,7 @@ MemoirAI の変更をレビュー可能なコミットと GitHub PR にまとめ
 
 ## base と branch
 
-- 新規PRでは [PRのbase規則](../../../docs/rules/git.md#pull-request) に従ってbaseを確定する。指定名が実在名と異なる場合はbranch一覧と文脈を確認し、判断できなければ確認する。
+- 新規PRでは、略称や表記違いの扱いを含めて [PRのbase規則](../../../docs/rules/git.md#pull-request) に従い、接続先のリモートでbaseの正式名を確定する。
 - remoteと接続先を確認し、baseをfetchする。公開済みheadから作成する場合はheadもfetchする。取得できない場合は、最新の比較結果が必要な操作を止める。
 - 対象の変更をPRにする依頼では、適切な作業ブランチがあれば使用する。新規ブランチが必要なら、現在のワークツリーで最新化したbaseのremote refから [命名規則](../../../docs/rules/git.md#branch) に従って作成する。公開済みheadからのPR作成だけを指定された場合は、そのheadの差分を確認する。
 - default/base branchへの直接commit・pushはこの手順の対象外。新規branchに変更を移す場合は未追跡ファイルも保護し、復元を確認してから退避を破棄する。競合したら変更を保持して止める。
