@@ -14,7 +14,7 @@
     "format": "prettier --write .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:rules": "tsx scripts/testAccountDeletionRules.ts",
+    "test:rules": "tsx scripts/testAccountDeletionRules.ts && tsx scripts/testGuestDiaryRules.ts --require-storage && tsx scripts/testSharedDiaryRules.ts",
     "test:watch": "vitest"
   },
   "dependencies": {

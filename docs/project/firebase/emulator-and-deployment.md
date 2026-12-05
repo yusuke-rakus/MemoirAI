@@ -16,7 +16,7 @@ snapshot metadataは`../firebase.md`を参照してください。
 - Firebase AI Logicの開発時の確認には、browser consoleへ表示されるApp Check debug tokenをFirebase ConsoleのWeb appへ登録します。debug tokenは`.env`、GitHub Actions、sourceへ保存しません。
 - `docker compose up -d`はNode 22 + Java 21 imageを使い、Firebase CLI versionは未固定です。
 - Emulator dataのimport / export永続化はありません。
-- `pnpm test:rules`は起動済みFirestore / Storage Emulatorへ接続し、account削除用Rulesを検証します。
+- 権限の検証コマンドと実行条件は [Rules verification](#rules-verification) を参照します。
 
 ### Local AI
 
@@ -74,6 +74,8 @@ repository変更だけでは実AI生成を有効化できません。対象proje
 
 Replay protectionとauthenticated-users modeは今回有効化しません。実AI確認は課金が発生し得るため、登録済みdebug tokenを使うBlaze開発projectで明示的に実施します。
 
-## Guest import verification
+## Rules verification
 
-`pnpm exec tsx scripts/testGuestDiaryRules.ts`はゲスト引き継ぎに使うowner-onlyの日記・画像アクセスと、登録後の編集を引き継ぎretryで上書きしないことを検証します。既定portはFirestore 18080 / Storage 19199です。既存processと競合する場合は一時Firebase configでEmulatorを別portへ起動し、`GUEST_TEST_FIRESTORE_PORT` / `GUEST_TEST_STORAGE_PORT`でtest側も合わせます。test projectは `demo-memoir-ai-guest-diary-rules` 固定です。Storage未起動時はその検証をskipして明示します。
+`pnpm test:rules` は起動済みのFirestore（18080）とStorage（19199）のEmulatorを使います。対象はアカウント削除、非公開の日記と画像へのアクセス、共有日記の公開と解除です。フル実行には両方のEmulatorが必要です。PRでの自動実行は [Security checks](../tech-stack/testing-and-ci.md#security-checks) を参照します。
+
+ゲスト引き継ぎだけを確認する場合は `pnpm exec tsx scripts/testGuestDiaryRules.ts` を実行します。この単独実行では、Storage未起動時に画像検証をスキップします。別ポートで実行する場合は `GUEST_TEST_FIRESTORE_PORT` と `GUEST_TEST_STORAGE_PORT` をEmulatorの設定に合わせます。

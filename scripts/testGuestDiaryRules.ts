@@ -27,6 +27,10 @@ const storageAvailable = await new Promise<boolean>((resolve) => {
   });
 });
 
+if (!storageAvailable && process.argv.includes("--require-storage")) {
+  throw new Error(`Storage Emulator is not listening on port ${storagePort}.`);
+}
+
 const environment = await initializeTestEnvironment({
   projectId: "demo-memoir-ai-guest-diary-rules",
   firestore: {
