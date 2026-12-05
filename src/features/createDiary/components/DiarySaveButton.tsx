@@ -10,7 +10,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { shortcutLabel } from "@/lib/shortcuts";
+import { cn } from "@/lib/utils";
 
+import { canGenerateDiaryIllustration } from "../diarySaveMode";
 import type { DiarySaveMode } from "../types";
 
 type CreatePhase = "idle" | "generating" | "saving";
@@ -54,6 +56,7 @@ export const DiarySaveButton = ({
   disabled = false,
 }: DiarySaveButtonProps) => {
   const isCreating = createPhase !== "idle";
+  const showSaveModeMenu = canGenerateDiaryIllustration();
   const label =
     !isCreating && idleLabel
       ? idleLabel
@@ -67,56 +70,61 @@ export const DiarySaveButton = ({
         onClick={onSave}
         title={`${label} (${shortcutLabel("save")})`}
         disabled={disabled || isCreating}
-        className="h-11 flex-1 rounded-r-none px-4 font-semibold shadow-none focus-visible:z-10 sm:flex-initial sm:px-6"
+        className={cn(
+          "h-11 flex-1 px-4 font-semibold shadow-none focus-visible:z-10 sm:flex-initial sm:px-6",
+          showSaveModeMenu && "rounded-r-none",
+        )}
       >
         <span aria-live="polite">{label}</span>
       </Button>
 
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            type="button"
-            disabled={disabled || isCreating || saveModeLocked}
-            aria-label="保存方法を選択"
-            className="h-11 w-11 shrink-0 rounded-l-none border-l border-primary-foreground/20 px-0 shadow-none focus-visible:z-10"
-          >
-            <ChevronDown className="size-4" />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-64 p-1.5">
-          <DropdownMenuRadioGroup
-            value={saveMode}
-            onValueChange={(value) => {
-              if (isDiarySaveMode(value)) onSaveModeChange(value);
-            }}
-          >
-            <DropdownMenuRadioItem
-              value="standard"
-              indicator="check"
-              className="items-start py-2.5"
+      {showSaveModeMenu && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              disabled={disabled || isCreating || saveModeLocked}
+              aria-label="保存方法を選択"
+              className="h-11 w-11 shrink-0 rounded-l-none border-l border-primary-foreground/20 px-0 shadow-none focus-visible:z-10"
             >
-              <span className="space-y-0.5">
-                <span className="block font-medium">通常保存</span>
-                <span className="block text-xs text-muted-foreground">
-                  画像を生成せず保存
-                </span>
-              </span>
-            </DropdownMenuRadioItem>
-            <DropdownMenuRadioItem
-              value="illustrated"
-              indicator="check"
-              className="items-start py-2.5"
+              <ChevronDown className="size-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64 p-1.5">
+            <DropdownMenuRadioGroup
+              value={saveMode}
+              onValueChange={(value) => {
+                if (isDiarySaveMode(value)) onSaveModeChange(value);
+              }}
             >
-              <span className="space-y-0.5">
-                <span className="block font-medium">絵日記で保存</span>
-                <span className="block text-xs text-muted-foreground">
-                  本文からイラストを生成
+              <DropdownMenuRadioItem
+                value="standard"
+                indicator="check"
+                className="items-start py-2.5"
+              >
+                <span className="space-y-0.5">
+                  <span className="block font-medium">通常保存</span>
+                  <span className="block text-xs text-muted-foreground">
+                    画像を生成せず保存
+                  </span>
                 </span>
-              </span>
-            </DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
-        </DropdownMenuContent>
-      </DropdownMenu>
+              </DropdownMenuRadioItem>
+              <DropdownMenuRadioItem
+                value="illustrated"
+                indicator="check"
+                className="items-start py-2.5"
+              >
+                <span className="space-y-0.5">
+                  <span className="block font-medium">絵日記で保存</span>
+                  <span className="block text-xs text-muted-foreground">
+                    本文からイラストを生成
+                  </span>
+                </span>
+              </DropdownMenuRadioItem>
+            </DropdownMenuRadioGroup>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </div>
   );
 };

@@ -6,8 +6,8 @@ snapshot metadataは`../firebase.md`を参照してください。
 
 - browserで`getAI(app, { backend: new GoogleAIBackend() })`を初期化します。
 - title / tagとmemory extractionの既定modelは`gemini-3-flash-preview`です。
-- title / tag生成とmemory extractionはJSON response schemaを設定します。
-- responseは`JSON.parse`後にTypeScript castされ、runtime zod validationはありません。
+- タイトル・タグ生成と長期記憶の抽出は、[DiaryMetadataClient](../../../src/lib/service/diaryMetadataClient.ts) と [DiaryMemoryClient](../../../src/lib/service/diaryMemoryClient.ts) を経由します。生成時にJSON Schemaを指定し、保存前にZodで応答を検証します。
+- [LM Studioを選んだ開発環境](emulator-and-deployment.md#local-ai)では、両方の処理をローカルのモデルに送ります。タイトル・タグ生成に失敗した場合は下書きを保持し、長期記憶の抽出だけが失敗した場合は日記を保存します。LM Studioの失敗時にFirebaseへ転送する経路はありません。
 - `src/firebase/models/testModel.ts`はmodel定義で、自動testではありません。
 
 ### Diary illustration
@@ -41,7 +41,7 @@ snapshot metadataは`../firebase.md`を参照してください。
 
 ## Guest creation and import (2026-10-03)
 
-ゲスト作成は既存Firebase AI Logicでタイトル・タグと任意の絵日記を生成し、入力tagとAI metadataをruntime validationします。ユーザーmemoryの取得・抽出・保存は行いません。ログイン前にFirestore / Storageへ書き込みません。
+ゲスト作成は選択中のAIでタイトル・タグを生成し、Firebase選択時は絵日記も生成できます。入力tagとAI metadataをruntime validationします。ユーザーmemoryの取得・抽出・保存は行いません。ログイン前にFirestore / Storageへ書き込みません。
 
 引き継ぎは画像upload → Firestoreの存在確認付きtransaction → browser data削除です。画像の存在確認前に日記の存在を確認し、既存日記は再upload・上書きしません。途中失敗ではbrowser内の画像と登録先UIDを保持し、生成済み画像を固定Storage pathへ再uploadして再試行します。クラウド結果が不確かな失敗では画像を削除しません。未完了の引き継ぎには孤児画像が残る可能性があり、同じアカウントでの再試行または既存account削除のStorage整理が対象になります。
 

@@ -5,6 +5,7 @@ import {
 } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { DiaryAiConfig } from "@/lib/diaryAiConfig";
 import { createDiaryImageError } from "@/lib/diaryImageError";
 import { QueryTestProvider } from "@/test/QueryTestProvider";
 import type { ActiveUserMemoryContext } from "@/types/memory";
@@ -15,6 +16,7 @@ const renderHook = <Result>(callback: () => Result) =>
   baseRenderHook(callback, { wrapper: QueryTestProvider });
 
 const mocks = vi.hoisted(() => ({
+  diaryAi: { provider: "firebase" } as DiaryAiConfig,
   cards: [] as Array<{
     id: string;
     title: string;
@@ -49,11 +51,23 @@ vi.mock("@/lib/generateId", () => ({
 }));
 
 vi.mock("@/firebase/models/createDiarySchema", () => ({
+  diaryTitleInstruction: "system instruction",
   diaryTitleModel: { generateContent: mocks.generateTitle },
+  diaryTitleSchema: {},
 }));
 
 vi.mock("@/firebase/models/memoryExtractionSchema", () => ({
+  memoryExtractionInstruction: "system instruction",
   memoryExtractionModel: { generateContent: mocks.extractMemory },
+  memoryExtractionSchema: {},
+}));
+
+vi.mock("@/lib/env", () => ({
+  env: {
+    get diaryAi() {
+      return mocks.diaryAi;
+    },
+  },
 }));
 
 vi.mock("@/lib/service/diaryClient", () => ({
@@ -125,6 +139,7 @@ const memoryContext: ActiveUserMemoryContext = {
 };
 
 beforeEach(() => {
+  mocks.diaryAi = { provider: "firebase" };
   mocks.cards = [];
   Object.values(mocks).forEach((value) => {
     if (typeof value === "function" && "mockReset" in value) {
@@ -137,7 +152,7 @@ beforeEach(() => {
     response: { text: () => JSON.stringify({ title: "🌸 春の散歩" }) },
   });
   mocks.extractMemory.mockResolvedValue({
-    response: { text: () => JSON.stringify({ facts: [] }) },
+    response: { text: () => "{}" },
   });
   mocks.getMemory.mockResolvedValue(null);
   mocks.mergeMemory.mockResolvedValue(undefined);
@@ -156,6 +171,35 @@ beforeEach(() => {
 });
 
 describe("useCreateDiary", () => {
+  it("LM Studioでは絵日記を生成や書き込みの前に拒否する", async () => {
+    mocks.diaryAi = { provider: "lm-studio", model: "local-test" };
+    mocks.cards = [createCard("桜を見ました")];
+    const { result } = renderHook(() => useCreateDiary());
+
+    await expect(result.current.onSave("illustrated")).rejects.toThrow(
+      "通常保存のみ",
+    );
+    expect(mocks.getMemory).not.toHaveBeenCalled();
+    expect(mocks.generateTitle).not.toHaveBeenCalled();
+    expect(mocks.generateIllustration).not.toHaveBeenCalled();
+    expect(mocks.add).not.toHaveBeenCalled();
+  });
+
+  it("長期記憶の形式が不正でも日記を保存する", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    mocks.cards = [createCard("桜を見ました")];
+    mocks.extractMemory.mockResolvedValue({
+      response: {
+        text: () => '{"preferences":[{"value":"桜","confidence":"高"}]}',
+      },
+    });
+    const { result } = renderHook(() => useCreateDiary());
+
+    await act(async () => result.current.onSave("standard"));
+    expect(mocks.add).toHaveBeenCalledTimes(1);
+    expect(mocks.mergeMemory).not.toHaveBeenCalled();
+  });
+
   it("通常保存の生成と保存の進行状態を公開する", async () => {
     mocks.cards = [createCard("桜を見ました")];
     const title = createDeferred<{
