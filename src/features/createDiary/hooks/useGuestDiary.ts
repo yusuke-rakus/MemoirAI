@@ -4,6 +4,7 @@ import { mergeDiaryTags } from "@/lib/diaryMetadata";
 import { generateDiaryId, generateDiaryImageId } from "@/lib/generateId";
 import { DiaryIllustrationClient } from "@/lib/service/diaryIllustrationClient";
 import { DiaryMetadataClient } from "@/lib/service/diaryMetadataClient";
+import { LmStudioGenerationError } from "@/lib/service/diaryTextClient";
 import {
   type GuestDiary,
   GuestDiaryClient,
@@ -12,6 +13,7 @@ import {
   guestDiarySchema,
 } from "@/lib/service/guestDiaryClient";
 
+import { assertDiarySaveModeAvailable } from "../diarySaveMode";
 import type { DiaryCreationProgress, DiarySaveMode } from "../types";
 
 export const prepareGuestDiary = async (
@@ -22,6 +24,7 @@ export const prepareGuestDiary = async (
   if (!draft.content.trim()) throw new Error("本文を入力してください");
   if (mode !== "standard" && mode !== "illustrated")
     throw new Error("不正な作成方法です");
+  assertDiarySaveModeAvailable(mode);
   const input = guestDiaryDraftSchema.parse(draft);
   const content = input.content.trim();
   const [meta, image] = await Promise.all([
@@ -168,11 +171,17 @@ export const useGuestDiary = () => {
       });
     } catch (cause) {
       console.error("Failed to create guest diary", cause);
-      setCreateError(
-        prepared.current
-          ? "このブラウザに日記を保存できませんでした。同じ結果で保存を再試行できます。"
-          : "日記を保存できませんでした。入力内容を保持しています。",
-      );
+      if (prepared.current) {
+        setCreateError(
+          "このブラウザに日記を保存できませんでした。同じ結果で保存を再試行できます。",
+        );
+      } else if (cause instanceof LmStudioGenerationError) {
+        setCreateError(`${cause.message} 入力内容を保持しています。`);
+      } else {
+        setCreateError(
+          "日記を保存できませんでした。入力内容を保持しています。",
+        );
+      }
     } finally {
       pending.current = false;
       setProgress(null);

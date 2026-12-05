@@ -1,9 +1,22 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type { DiaryAiConfig } from "@/lib/diaryAiConfig";
+
 import { prepareGuestDiary } from "../useGuestDiary";
 
-const mocks = vi.hoisted(() => ({ metadata: vi.fn(), illustration: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  diaryAi: { provider: "firebase" } as DiaryAiConfig,
+  metadata: vi.fn(),
+  illustration: vi.fn(),
+}));
+vi.mock("@/lib/env", () => ({
+  env: {
+    get diaryAi() {
+      return mocks.diaryAi;
+    },
+  },
+}));
 vi.mock("@/lib/service/diaryMetadataClient", () => ({
   DiaryMetadataClient: { generate: mocks.metadata },
 }));
@@ -17,6 +30,7 @@ const draft = {
   tags: [{ name: "散歩", color: "default" }],
 };
 beforeEach(() => {
+  mocks.diaryAi = { provider: "firebase" };
   mocks.metadata.mockResolvedValue({
     title: "🌳公園の散歩",
     tags: [
@@ -30,6 +44,16 @@ beforeEach(() => {
 });
 
 describe("prepareGuestDiary", () => {
+  it("LM Studioではタイトルや画像を生成する前に絵日記を拒否する", async () => {
+    mocks.diaryAi = { provider: "lm-studio", model: "local-test" };
+
+    await expect(prepareGuestDiary(draft, "illustrated")).rejects.toThrow(
+      "通常保存のみ",
+    );
+    expect(mocks.metadata).not.toHaveBeenCalled();
+    expect(mocks.illustration).not.toHaveBeenCalled();
+  });
+
   it("通常作成では記憶を使わずタイトルとタグを生成して画像生成を呼ばない", async () => {
     const diary = await prepareGuestDiary(draft, "standard");
     expect(mocks.metadata).toHaveBeenCalledWith(

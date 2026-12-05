@@ -12,11 +12,24 @@ snapshot metadataは`../firebase.md`を参照してください。
 | Storage   | 19199 |
 
 - `import.meta.env.DEV`時のWeb appは上記Auth / Firestore / Storageへ接続します。
-- Firebase AI LogicとreCAPTCHA EnterpriseのattestationはEmulator対象ではありません。developmentではApp Check debug token modeを使い、実AI確認はBlazeの開発projectへ到達します。
-- 初回development起動時にbrowser consoleへ表示されるApp Check debug tokenをFirebase ConsoleのWeb appへ登録します。debug tokenは`.env`、GitHub Actions、sourceへ保存しません。
+- Firebase AI LogicとreCAPTCHA EnterpriseのattestationはEmulator対象ではありません。Firebaseで生成を確認するときはBlazeの開発projectを使います。
+- Firebase AI Logicの開発時の確認には、browser consoleへ表示されるApp Check debug tokenをFirebase ConsoleのWeb appへ登録します。debug tokenは`.env`、GitHub Actions、sourceへ保存しません。
 - `docker compose up -d`はNode 22 + Java 21 imageを使い、Firebase CLI versionは未固定です。
 - Emulator dataのimport / export永続化はありません。
 - `pnpm test:rules`は起動済みFirestore / Storage Emulatorへ接続し、account削除用Rulesを検証します。
+
+### Local AI
+
+AIの接続先は既定でFirebaseです。LM Studioで通常保存を試すには、構造化出力に対応するモデルを選び、Developerタブでローカルサーバーをポート `1234` で起動します。Git管理外の `.env.development.local` に次を設定して `pnpm dev` を起動または再起動します。
+
+```dotenv
+DIARY_AI_PROVIDER=lm-studio
+LM_STUDIO_MODEL=<LM Studioに表示されるモデルID>
+```
+
+Viteの開発サーバーが同じオリジンからの生成リクエストを `127.0.0.1:1234` へ転送します。LM Studioを使うときは、ログイン済み・ゲストともに通常保存が利用できます。絵日記を試すときは `DIARY_AI_PROVIDER=firebase` に戻して再起動します。本番ビルドとプレビューはFirebaseを使います。Auth・Firestore・Storageは従来どおりのEmulator設定を使います。
+
+接続と切り替えの実装は [Vite設定](../../../vite.config.ts)、生成時の挙動は [AIと保存処理](ai-and-operations.md#firebase-ai-logic) を参照してください。
 
 ### Seed
 

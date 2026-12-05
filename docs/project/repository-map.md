@@ -28,7 +28,7 @@
 | `src/layout`                 | auth境界、Header、Sidebar、main shell                   |
 | `src/hooks` / `src/contexts` | app横断hook / React Context                             |
 | `src/stores`                 | cross-feature Zustand store                             |
-| `src/lib/service`            | Firestore、Storage、browser persistence client          |
+| `src/lib/service`            | Firestore、Storage、AI、browser persistence client      |
 | `src/firebase`               | Firebase初期化とAI model                                |
 | `src/lib`                    | 横断utility、env、ID、表示計算、TanStack Query設定・key |
 | `src/types`                  | featureを跨ぐ共有型・永続化型                           |

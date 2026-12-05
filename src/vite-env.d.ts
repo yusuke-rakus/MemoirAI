@@ -1,6 +1,10 @@
 /// <reference types="vite/client" />
 
+import type { DiaryAiConfig } from "./lib/diaryAiConfig";
+
 declare global {
+  const __DIARY_AI_CONFIG__: DiaryAiConfig;
+
   interface ImportMetaEnv {
     readonly VITE_APP_NAME: string;
     readonly VITE_DIARY_IMAGE_MODEL?: string;
