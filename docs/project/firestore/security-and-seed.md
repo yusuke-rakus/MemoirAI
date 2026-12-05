@@ -47,4 +47,4 @@ snapshot metadataは`../firestore.md`、Rulesの正本は`firebase/firestore.rul
 
 seed前に対象userの`users/{uid}`以下をrecursive deleteしますが、top-level `sharedDiaries`は削除しません。shapeはzodで検証し、write後にAuthとcollection件数を確認します。
 
-`pnpm test:rules`は起動済みFirestore / Storage Emulatorを使い、account削除に必要なowner / non-owner / unauthenticated、legal acceptance保持field、Storage list / deleteを検証します。
+Rulesテストは、アカウント削除に伴う法的同意記録の保持、非公開の日記・画像への所有者権限、共有日記のリンクからの閲覧、所有者による更新・共有解除を検証します。実行方法は [Rules verification](../firebase/emulator-and-deployment.md#rules-verification) を参照します。
