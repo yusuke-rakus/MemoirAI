@@ -1,6 +1,7 @@
 export const env = {
   isDev: import.meta.env.DEV,
   isTest: import.meta.env.MODE === "test",
+  diaryAi: __DIARY_AI_CONFIG__,
   appName: import.meta.env.VITE_APP_NAME,
   apiKey: import.meta.env.VITE_API_KEY,
   authDomain: import.meta.env.VITE_AUTH_DOMAIN,

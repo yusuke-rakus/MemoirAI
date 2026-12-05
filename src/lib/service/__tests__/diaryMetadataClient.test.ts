@@ -4,7 +4,9 @@ import { DiaryMetadataClient } from "../diaryMetadataClient";
 
 const generate = vi.hoisted(() => vi.fn());
 vi.mock("@/firebase/models/createDiarySchema", () => ({
+  diaryTitleInstruction: "system instruction",
   diaryTitleModel: { generateContent: generate },
+  diaryTitleSchema: {},
 }));
 
 beforeEach(() => generate.mockReset());

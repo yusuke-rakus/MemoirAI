@@ -23,6 +23,7 @@ React / TypeScript / Vite SPA。Firebase（Auth / Firestore / Storage / AI Logic
 ## 作業方針
 
 - 応答・ユーザー向け文書は日本語。識別子・ファイル名は既存の英語命名に合わせる。
+- MemoirAIでは、対象の変更をPRにする依頼は、[Gitの実行範囲](docs/rules/git.md#execution-boundary) に沿って必要なコミット・push・PR作成まで進める。ブランチの作成・切り替えも必要に応じて同じワークツリーで行い、操作ごとの再承認は不要。
 - 現在状態の正本はコード・設定・履歴。未確認の方針は `Not established` / `No explicit convention found`、改善案は `Recommended` と明示する。
 - 近接実装を先に確認し、既存component・hook・gateway・tokenを再利用する。無関係な変更・整形を混ぜない。
 - Firebaseのpath・公開範囲は型・client・Rules・seedで確認し、推測しない。

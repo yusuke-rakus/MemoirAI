@@ -1,70 +1,51 @@
-import { getGenerativeModel, Schema } from "firebase/ai";
+import { getGenerativeModel, type ObjectSchemaRequest } from "firebase/ai";
+
+import { userMemoryProfileKeys } from "@/types/memory";
 
 import { ai, DEFAULT_MODEL } from "./models";
 
-const profileKeys = [
-  "displayName",
-  "ageRange",
-  "gender",
-  "occupation",
-  "location",
-  "familyStatus",
-];
-
-const memoryFactSchema = Schema.object({
+const memoryFactSchema = {
+  type: "object",
+  required: ["value", "confidence"],
   properties: {
-    value: Schema.string(),
-    confidence: Schema.number(),
+    value: { type: "string" },
+    confidence: { type: "number" },
   },
-});
+} satisfies ObjectSchemaRequest;
 
-const memoryExtractionSchema = Schema.object({
+const memoryExtractionSchema = {
+  type: "object",
   properties: {
-    // ユーザー本人の属性
-    profileFacts: Schema.array({
-      items: Schema.object({
+    profileFacts: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["key", ...memoryFactSchema.required],
         properties: {
-          key: Schema.enumString({
-            enum: profileKeys,
-          }),
-          value: Schema.string(),
-          confidence: Schema.number(),
+          key: { type: "string", enum: [...userMemoryProfileKeys] },
+          ...memoryFactSchema.properties,
         },
-      }),
-    }),
-    // 好み
-    preferences: Schema.array({
-      items: memoryFactSchema,
-    }),
-    // 登場人物との関係性
-    people: Schema.array({
-      items: Schema.object({
+      },
+    },
+    preferences: { type: "array", items: memoryFactSchema },
+    people: {
+      type: "array",
+      items: {
+        type: "object",
+        required: ["name"],
         properties: {
-          name: Schema.string(),
-          aliases: Schema.array({
-            items: Schema.string(),
-          }),
+          name: { type: "string" },
+          aliases: { type: "array", items: { type: "string" } },
           relationshipToUser: memoryFactSchema,
-          attributes: Schema.array({
-            items: memoryFactSchema,
-          }),
-          relationshipNotes: Schema.array({
-            items: memoryFactSchema,
-          }),
+          attributes: { type: "array", items: memoryFactSchema },
+          relationshipNotes: { type: "array", items: memoryFactSchema },
         },
-        optionalProperties: [
-          "aliases",
-          "relationshipToUser",
-          "attributes",
-          "relationshipNotes",
-        ],
-      }),
-    }),
+      },
+    },
   },
-  optionalProperties: ["profileFacts", "preferences", "people"],
-});
+} satisfies ObjectSchemaRequest;
 
-const instruction = `
+const memoryExtractionInstruction = `
 あなたは日記本文から、今後の日記理解に継続して役立つ「長期記憶」だけを抽出する専門アシスタントです。
 この処理は日記作成のたびに実行されます。情報を増やしすぎないことを最優先し、本当に記憶すべき少数の事実だけを返してください。
 入力は diaryContent と memoryContext を含む JSON です。
@@ -122,7 +103,11 @@ const memoryExtractionModel = getGenerativeModel(ai, {
     responseMimeType: "application/json",
     responseSchema: memoryExtractionSchema,
   },
-  systemInstruction: instruction,
+  systemInstruction: memoryExtractionInstruction,
 });
 
-export { memoryExtractionModel, memoryExtractionSchema };
+export {
+  memoryExtractionInstruction,
+  memoryExtractionModel,
+  memoryExtractionSchema,
+};

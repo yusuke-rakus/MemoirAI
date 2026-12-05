@@ -3,13 +3,16 @@ export type MemoryFact = {
   confidence: number;
 };
 
-export type UserMemoryProfileKey =
-  | "displayName"
-  | "ageRange"
-  | "gender"
-  | "occupation"
-  | "location"
-  | "familyStatus";
+export const userMemoryProfileKeys = [
+  "displayName",
+  "ageRange",
+  "gender",
+  "occupation",
+  "location",
+  "familyStatus",
+] as const;
+
+export type UserMemoryProfileKey = (typeof userMemoryProfileKeys)[number];
 
 export type UserProfileMemoryFact = MemoryFact & {
   id: string;

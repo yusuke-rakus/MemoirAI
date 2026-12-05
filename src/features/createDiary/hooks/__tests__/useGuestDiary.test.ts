@@ -1,6 +1,8 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { LmStudioGenerationError } from "@/lib/service/diaryTextClient";
+
 import { useGuestDiary } from "../useGuestDiary";
 
 const mocks = vi.hoisted(() => ({
@@ -40,6 +42,30 @@ beforeEach(() => {
 });
 
 describe("useGuestDiary persistence", () => {
+  it("LM Studioに接続できない場合は下書きを保持して再試行できる", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    mocks.metadata.mockRejectedValueOnce(
+      new LmStudioGenerationError("unavailable"),
+    );
+    const { result } = renderHook(() => useGuestDiary());
+    await waitFor(() => expect(result.current.loaded).toBe(true));
+    const draft = {
+      date: "2026-10-03T00:00:00Z",
+      content: "公園を散歩した",
+      tags: [],
+    };
+    act(() => result.current.setDraft(draft));
+
+    await act(async () => result.current.create());
+    expect(result.current.createError).toContain("LM Studioに接続できません");
+    expect(result.current.draft).toEqual(draft);
+    expect(result.current.diary).toBeNull();
+    expect(mocks.write).toHaveBeenCalledWith({ version: 1, draft });
+
+    await act(async () => result.current.create());
+    expect(result.current.diary?.content).toBe(draft.content);
+  });
+
   it("生成成功後の端末保存が失敗した場合は同じ結果の保存を再試行しAIを再実行しない", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     mocks.write

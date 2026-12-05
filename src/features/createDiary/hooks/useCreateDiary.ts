@@ -4,7 +4,6 @@ import { useCallback, useMemo, useState } from "react";
 import { MAX_DIARY_IMAGE_COUNT } from "@/constants/diaryImages";
 import type { TagColor } from "@/constants/tagColors";
 import { useLocalUser } from "@/contexts/LocalUserContext";
-import { memoryExtractionModel } from "@/firebase/models/memoryExtractionSchema";
 import { getDiaryImageErrorMessage } from "@/lib/diaryImageError";
 import { generateDiaryId } from "@/lib/generateId";
 import { diaryQueryKeys } from "@/lib/query/queryKeys";
@@ -14,10 +13,12 @@ import {
   DiaryIllustrationError,
 } from "@/lib/service/diaryIllustrationClient";
 import { DiaryImageClient } from "@/lib/service/diaryImageClient";
+import { DiaryMemoryClient } from "@/lib/service/diaryMemoryClient";
 import {
   DiaryMetadataClient,
   mergeDiaryTags,
 } from "@/lib/service/diaryMetadataClient";
+import { LmStudioGenerationError } from "@/lib/service/diaryTextClient";
 import { UserMemoryClient } from "@/lib/service/userMemoryClient";
 import type { DiaryImage } from "@/types/diary/diary";
 import type {
@@ -25,6 +26,7 @@ import type {
   ExtractedUserMemory,
 } from "@/types/memory";
 
+import { assertDiarySaveModeAvailable } from "../diarySaveMode";
 import type {
   DiaryCreationProgress,
   DiaryCreationStepStatus,
@@ -67,25 +69,14 @@ type CreatedDiaryMemoryPayload = {
   memoryPromise: Promise<ExtractedUserMemory | null>;
 };
 
-export const getDiarySaveErrorMessage = (error: unknown) =>
-  getDiaryImageErrorMessage(error) ??
-  (error instanceof DiaryIllustrationError
-    ? "画像を生成できませんでした。再試行するか、通常保存に切り替えてください"
-    : "日記の作成に失敗しました");
-
-const extractDiaryMemory = async (
-  content: string,
-  memoryContext: ActiveUserMemoryContext | null,
-) => {
-  const aiResponse = await memoryExtractionModel.generateContent(
-    JSON.stringify({
-      diaryContent: content,
-      memoryContext,
-    }),
+export const getDiarySaveErrorMessage = (error: unknown) => {
+  if (error instanceof LmStudioGenerationError) return error.message;
+  return (
+    getDiaryImageErrorMessage(error) ??
+    (error instanceof DiaryIllustrationError
+      ? "画像を生成できませんでした。再試行するか、通常保存に切り替えてください"
+      : "日記の作成に失敗しました")
   );
-  const text = aiResponse.response.text();
-
-  return JSON.parse(text) as ExtractedUserMemory;
 };
 
 const getActiveMemoryContext = async (uid: string) => {
@@ -115,7 +106,9 @@ const prepareDiary = (
       ),
     ),
     memoryPromise: memoryContextPromise
-      .then((memoryContext) => extractDiaryMemory(diary.content, memoryContext))
+      .then((memoryContext) =>
+        DiaryMemoryClient.extract(diary.content, memoryContext),
+      )
       .catch((error) => {
         console.error("Failed to extract diary memory", error);
         return null;
@@ -197,6 +190,7 @@ export const useCreateDiary = () => {
   const createDiaries = useCallback(
     async (diaries: Diary[], saveMode: DiarySaveMode): Promise<void> => {
       if (!localUser?.uid) throw new Error("No authenticated user");
+      assertDiarySaveModeAvailable(saveMode);
       if (
         saveMode === "illustrated" &&
         diaries.some((diary) => diary.images.length >= MAX_DIARY_IMAGE_COUNT)

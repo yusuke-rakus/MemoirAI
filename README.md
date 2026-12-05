@@ -15,6 +15,8 @@ pnpm dev
 
 フロントは http://localhost:13000、Firebase Emulator UIは http://localhost:14000 で開きます。
 
+日記のAI生成は既定でFirebaseを使います。通常保存をLM Studioで試す場合は、[開発用AIの切り替え手順](docs/project/firebase/emulator-and-deployment.md#local-ai)を参照してください。
+
 `pnpm seed` は起動済みAuth / Firestore / Storage Emulator専用です。投入内容は `scripts/seedData.json` で編集します。シードユーザーはGoogleログインのpopupから選択できます。
 
 - UID: `memoir-ai-development-user`

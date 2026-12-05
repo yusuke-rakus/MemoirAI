@@ -16,9 +16,9 @@ MemoirAI の変更をレビュー可能なコミットと GitHub PR にまとめ
 
 ## base と branch
 
-- 新規PRでは [PRのbase規則](../../../docs/rules/git.md#pull-request) に従ってbaseを確定する。指定名が実在名と異なる場合はbranch一覧と文脈を確認し、判断できなければ確認する。
+- 新規PRでは、略称や表記違いの扱いを含めて [PRのbase規則](../../../docs/rules/git.md#pull-request) に従い、接続先のリモートでbaseの正式名を確定する。
 - remoteと接続先を確認し、baseをfetchする。公開済みheadから作成する場合はheadもfetchする。取得できない場合は、最新の比較結果が必要な操作を止める。
-- 新規PR用のbranch作成も依頼されていれば、現在のワークツリーで最新化したbaseのremote refから [命名規則](../../../docs/rules/git.md#branch) に従って作成する。PR作成のみで、公開済みheadに依頼の差分が揃っていなければ、必要な操作を示して止める。
+- 対象の変更をPRにする依頼では、適切な作業ブランチがあれば使用する。新規ブランチが必要なら、現在のワークツリーで最新化したbaseのremote refから [命名規則](../../../docs/rules/git.md#branch) に従って作成する。公開済みheadからのPR作成だけを指定された場合は、そのheadの差分を確認する。
 - default/base branchへの直接commit・pushはこの手順の対象外。新規branchに変更を移す場合は未追跡ファイルも保護し、復元を確認してから退避を破棄する。競合したら変更を保持して止める。
 - 同名branchや無関係な既存commitがあれば目的と履歴を確認する。rebase、reset、amend、branch削除で履歴を整理する前に依頼範囲を確認する。対象外のcommitを含むPRになる場合は、含め方を確認する。
 - PR作成前に、対象リポジトリを指定して `gh pr list --head <branch> --state open` で重複を確認する。同じhead/baseのPRがあればURLを報告し、更新は依頼の範囲で行う。異なるbaseのPRがあれば状況を確認する。
@@ -45,7 +45,7 @@ MemoirAI の変更をレビュー可能なコミットと GitHub PR にまとめ
 ## push と PR
 
 1. PRを作成する場合は `gh auth status` とbaseの実在を確認する。pushする場合はローカルbranch、公開済みbranchから作成する場合は取得したremoteのbranchをheadとして、`git log <remote>/<base>..<head> --oneline` と `git diff <remote>/<base>...<head>` を確認する。対象変更が揃い、対象外のcommitや差分が混ざっていないことを確かめる。
-2. pushも依頼されていれば、対象のcommitと接続先を確認して `git push --set-upstream <remote> <branch>` で通常pushする。force pushは行わない。PR作成前に、公開されたheadが確認したcommitと一致することを確かめる。
+2. [Gitの実行範囲](../../../docs/rules/git.md#execution-boundary) に沿ってpushが必要なら、対象のcommitと接続先を確認し、`git push --set-upstream <remote> <branch>` で通常pushする。PR作成前に、公開されたheadが確認したcommitと一致することを確かめる。
 3. PRタイトルは最終差分を表す `type: 日本語の具体的な変更内容` とする。本文は日本語で、次の項目から変更に必要な情報を記す。
 
    ```markdown
