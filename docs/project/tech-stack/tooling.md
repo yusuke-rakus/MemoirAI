@@ -11,7 +11,7 @@ snapshot metadataは`../tech-stack.md`を参照してください。
 - `@/*` aliasはViteとTypeScriptで`src/*`を指します。
 - ESLint flat configはJS / TypeScript recommended、React Hooks、React Refresh、`eslint-plugin-simple-import-sort`を有効化し、type-awareではありません。
 - Prettierは`prettier-plugin-tailwindcss`を使い、`src/index.css`と`cn` / `cva`を設定します。
-- `pnpm-workspace.yaml`はworkspace一覧ではなくdependency build scriptのallow listです。
+- [`pnpm-workspace.yaml`](../../../pnpm-workspace.yaml) は依存パッケージのbuild scriptの許可リストと、セキュリティ修正用の依存関係の上書きを管理します。上書きは親パッケージごとに指定し、FirestoreのgRPC、flat-cacheのflatted、micromatchのpicomatchに適用します。
 - PostCSSとAutoprefixerはありますが、PostCSS設定fileはありません。
 
 ## Package scripts

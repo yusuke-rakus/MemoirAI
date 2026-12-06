@@ -3,3 +3,8 @@ onlyBuiltDependencies:
   - "@tailwindcss/oxide"
   - esbuild
   - protobufjs
+
+overrides:
+  "@firebase/firestore>@grpc/grpc-js": "1.14.7"
+  "flat-cache>flatted": "3.4.2"
+  "micromatch>picomatch": "2.3.2"
