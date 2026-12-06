@@ -4,6 +4,8 @@ React / TypeScript / ViteとFirebaseで構成する日記アプリです。開�
 
 ## セットアップ
 
+リポジトリのルートで `mise install` を実行し、[mise.toml](mise.toml) に指定した Node.js と pnpm をインストールします。mise を有効にしたシェルでは `pnpm` をそのまま実行できます。シェルを有効化していない場合は `mise exec -- pnpm install` のように実行できます。
+
 `.env.example` をGit管理外の `.env` へコピーし、開発用の値を設定します。Emulator・App Checkの条件は [開発環境の詳細](docs/project/firebase/emulator-and-deployment.md) を参照してください。
 
 ```bash

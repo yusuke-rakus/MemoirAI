@@ -6,8 +6,7 @@ snapshot metadataは`../tech-stack.md`を参照してください。
 
 - 主な設定は`vite.config.ts`、`tsconfig*.json`、`eslint.config.js`、`prettier.config.mjs`です。
 - package managerはpnpm、lockfileはv9です。
-- `packageManager`と`engines`はなく、local Node / pnpm versionは`Not established`です。
-- CIだけがpnpm `10.28.1`とNode `24`を固定します。
+- ローカル開発では [mise.toml](../../../mise.toml) で Node.js と pnpm を管理します。バージョンは [CI](../../../.github/workflows/firebase-hosting.yml) に合わせています。
 - `@/*` aliasはViteとTypeScriptで`src/*`を指します。
 - ESLint flat configはJS / TypeScript recommended、React Hooks、React Refresh、`eslint-plugin-simple-import-sort`を有効化し、type-awareではありません。
 - Prettierは`prettier-plugin-tailwindcss`を使い、`src/index.css`と`cn` / `cva`を設定します。
