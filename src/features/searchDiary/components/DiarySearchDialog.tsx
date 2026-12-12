@@ -108,9 +108,7 @@ export const DiarySearchDialog = () => {
     setQuery("");
     setDebouncedQuery("");
     if (isMobile) setOpenMobile(false);
-    navigate(
-      `/diaries/${format(diary.date.toDate(), "yyyy-MM-dd")}#diary-${diary.id}`,
-    );
+    navigate(`/diaries/${format(diary.date.toDate(), "yyyy-MM-dd")}`);
   };
 
   const openSharedDiary = () => {
