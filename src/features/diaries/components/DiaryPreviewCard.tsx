@@ -49,9 +49,11 @@ import {
   useDiaryPreviewActions,
 } from "../hooks/useDiaryPreviewActions";
 import { useShareDiary } from "../hooks/useShareDiary";
+import { findDiaryTheme } from "../lib/diaryThemes";
 import { DiaryDeleteDialog } from "./DiaryDeleteDialog";
 import { DiaryEditDialog } from "./DiaryEditDialog";
 import { DiaryImageGrid } from "./DiaryImageGrid";
+import { DiaryThemeHeader } from "./DiaryThemeHeader";
 import { DiaryUnshareDialog } from "./DiaryUnshareDialog";
 
 type DiaryPreviewCardProps = {
@@ -68,6 +70,9 @@ export const DiaryPreviewCard = ({
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [isUnshareDialogOpen, setIsUnshareDialogOpen] = useState(false);
+  const [failedIllustration, setFailedIllustration] = useState<string | null>(
+    null,
+  );
   const {
     isSharing,
     isUnsharing,
@@ -86,6 +91,11 @@ export const DiaryPreviewCard = ({
       onCompleted,
     });
   const updatedAt = getDiaryUpdatedAt(diary);
+  const hasImages = (diary.images?.length ?? 0) > 0;
+  const theme = hasImages ? undefined : findDiaryTheme(diary.tags);
+  const headerTheme =
+    theme?.illustrationSrc === failedIllustration ? undefined : theme;
+  const BodyHeader = headerTheme ? "div" : CardHeader;
 
   const handleUpdate = async (values: DiaryPreviewMutationValues) => {
     const isUpdated = await updateDiary(values);
@@ -137,21 +147,39 @@ export const DiaryPreviewCard = ({
   return (
     <>
       <Card
-        id={`diary-${diary.id}`}
-        tabIndex={-1}
         className={cn(
-          "scroll-mt-20 overflow-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-          diary.images && diary.images.length > 0 ? "pt-0 pb-3" : "py-3",
+          "overflow-hidden",
+          hasImages || headerTheme ? "pt-0 pb-3" : "py-3",
+          headerTheme && "gap-4",
         )}
       >
-        {diary.images && diary.images.length > 0 && (
+        {hasImages && (
           <CardContent className="px-0 pb-0">
             <DiaryImageGrid images={diary.images} />
           </CardContent>
         )}
-        <CardContent className="flex flex-col gap-3">
-          <CardHeader className="flex flex-row items-start justify-between gap-2 px-0">
-            <CardTitle>{diary.title}</CardTitle>
+        {headerTheme && (
+          <DiaryThemeHeader
+            title={diary.title}
+            theme={headerTheme}
+            onIllustrationError={setFailedIllustration}
+          />
+        )}
+        <CardContent
+          className={cn(
+            "flex flex-col gap-3",
+            headerTheme && "grid grid-cols-[minmax(0,1fr)_auto] gap-x-2",
+          )}
+        >
+          <BodyHeader
+            className={cn(
+              "flex flex-row items-start justify-between gap-2 px-0",
+              headerTheme && "col-start-2 row-start-1",
+            )}
+          >
+            {!headerTheme && (
+              <CardTitle className="wrap-anywhere">{diary.title}</CardTitle>
+            )}
             <DropdownMenu
               modal={false}
               open={isMenuOpen}
@@ -287,11 +315,21 @@ export const DiaryPreviewCard = ({
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-          </CardHeader>
-          <CardContent className="px-2">
+          </BodyHeader>
+          <CardContent
+            className={cn(
+              "px-2",
+              headerTheme && "col-start-1 row-start-1 pr-0",
+            )}
+          >
             <DiaryMarkdown>{diary.content}</DiaryMarkdown>
           </CardContent>
-          <CardFooter className="flex items-end gap-3 p-0">
+          <CardFooter
+            className={cn(
+              "flex items-end gap-3 p-0",
+              headerTheme && "col-span-2",
+            )}
+          >
             {diary.tags.length >= 1 && (
               <div className="flex flex-wrap items-center gap-2">
                 <Tag className="h-4 w-4 text-muted-foreground" />

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="health.svg">
+<path id="Vector" d="M120 111C148.167 111 171 88.1665 171 60C171 31.8335 148.167 9 120 9C91.8335 9 69 31.8335 69 60C69 88.1665 91.8335 111 120 111Z" fill="#D2E5DF"/>
+<g id="Vector_2">
+<path d="M46 105H194Z" fill="black"/>
+<path d="M46 105H194" stroke-width="1.5" stroke-linecap="round" stroke="#D2E5DF"/>
+</g>
+<path id="Vector_3" d="M119 94C103 82 73 62 73 42C73 17 108 16 119 37C130 16 165 17 165 42C165 62 135 82 119 94Z" fill="#D39C99"/>
+<path id="Vector_4" d="M56 58H91L100 45L111 74L123 53L130 58H180" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#FFF9F3"/>
+<g id="Vector_5">
+<path d="M178 28V42ZM171 35H185ZM57 78V90ZM51 84H63Z" fill="black"/>
+<path d="M178 28V42M171 35H185M57 78V90M51 84H63" stroke-width="2.5" stroke-linecap="round" stroke="#7B9D91"/>
+</g>
+</g>
+</svg>

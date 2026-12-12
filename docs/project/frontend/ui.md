@@ -10,6 +10,8 @@
 - responsiveは既存の`sm` / `md` breakpointと`useIsMobile`を参照します。
 - 認証済み画面は`md`未満で48px高のモバイルヘッダーを表示し、`md`以上はサイドバーへ操作を集約する。サイドバー閉鎖時は左上の小型操作群とコンテンツ用の左余白を表示する。
 - diary preview / 共有表示はCard、`DiaryImageGrid`、本文、tagを再利用しますが、app共通card layoutではありません。
+- 日付別詳細の[日記カード](../../../src/features/diaries/components/DiaryPreviewCard.tsx)は写真カルーセルを優先します。写真がない場合はタグを保存順に調べ、最初に該当したテーマを使います。各タグは前後の空白・全角半角・英字の大小をそろえ、完全一致に続いて複合タグ用キーワードを照合します。複数のキーワードを含むタグでは最初に現れる語を使い、位置が同じなら長い語を優先します。該当するタグがない場合やSVGの読み込みに失敗した場合は通常カードを表示します。
+- テーマ追加時は[テーマ定義](../../../src/features/diaries/lib/diaryThemes.ts)にID・背景色・照合する語句を登録し、[素材ディレクトリ](../../../src/features/diaries/assets/themes)へ `{themeId}.svg`（240 × 120）を置きます。「本」「花」のように別の語にも含まれる語は完全一致用に登録します。「朝散歩」のような複合タグからも拾う語は複合タグ用キーワードに登録します。
 - sidebarのお気に入り欄はshadcn / Radix `Collapsible`で初期閉鎖し、展開時に登録日の新しい順で10件ずつ表示します。favoriteと自分の日記は同じ一覧scroll領域を使います。
 - themeは独自`useTheme`がdocument classを操作します。Sonnerは`next-themes/useTheme`を参照しますが、rootに`ThemeProvider`はありません。CSSはOKLCH・旧HSL・dark tokenが併存し、`tailwind.config.js`にも`hsl(var(...))`が残ります。FullCalendarの`--fc-border-color`は`--border`へ接続済みですが、同CSSに`hsl(var(...))`と`var(...)`が併存します。
 - spacing tokenと正式なtypography scaleは確立していません。
@@ -27,7 +29,7 @@
 - DropdownからDialogを開く既存例は、menuを閉じて次frameでDialogを開きます。
 - 初期認証・同意確認は`LoadingScreen`、shell内のpage / section loadingは`ContentSkeleton`、一覧・設定はSkeleton、compact操作はSpinnerまたは処理中labelです。日記取得失敗は空表示と分けて再試行を案内します。
 - 作成フォームは本文の近くにエラーを表示し、`aria-invalid` / `aria-describedby`とエラー欄へのfocusを提供します。Markdownプレビュー中でもエラー時は入力に戻します。
-- 月一覧の空状態では対象年月を明記します。Sidebarの自分の日記は「最近の日記」として個別カードのhashへリンクします。
+- 月一覧の空状態では対象年月を明記します。月一覧、検索結果、Sidebarの「最近の日記」からは、日付別にその日の記録を一覧表示します。
 - 日記の「共有と公開範囲」Dialogは公開対象・コピーの更新・停止時の制約を説明し、確認チェック後に公開できます。共有中の表示と公開日、プレビュー、停止確認を提供します。設定側のリンクコピーは公開コピーを更新しません。
 - Settings Dialogはデスクトップで一般、ショートカット、メモリ、共有した日記、アカウントの5 tabを表示します。通常は一般tabを開き、先頭にプロフィールのユーザー名編集フォームを表示します。スマホ幅ではショートカットtabを表示せず、ショートカット表示中にスマホ幅になった場合は一般tabへ戻ります。共有した日記では公開中の共有コピーを一覧・解除し、0件時は`Empty`を表示します。アカウント削除はnested Dialogで説明・Google再認証を行い、処理中は外側を含めてcloseを抑止します。
 - ショートカットtabはOS別キー表記と画面別の利用条件を表示します。IME変換中・長押しは無視し、最前面のDialog／menuを優先します。共通操作は新規作成（Mod+Shift+O）、検索（Mod+K）、Sidebar（Mod+B）、デスクトップの解説（?）。作成・編集のMod+Enterは既存保存処理を呼びます。
