@@ -29,7 +29,9 @@ const MONTH_LABELS = [
 
 export const MonthSelector = ({ targetDate }: { targetDate: Date }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [pickerYear, setPickerYear] = useState<number>(targetDate.getFullYear());
+  const [pickerYear, setPickerYear] = useState<number>(
+    targetDate.getFullYear(),
+  );
   const setMonth = useSetMonthRouteParams();
 
   useEffect(() => {
@@ -136,8 +138,7 @@ export const MonthSelector = ({ targetDate }: { targetDate: Date }) => {
                   targetDate.getFullYear() === pickerYear &&
                   targetDate.getMonth() === index;
                 const isCurrentMonth =
-                  now.getFullYear() === pickerYear &&
-                  now.getMonth() === index;
+                  now.getFullYear() === pickerYear && now.getMonth() === index;
 
                 return (
                   <Button

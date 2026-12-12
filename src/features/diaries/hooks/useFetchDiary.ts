@@ -25,9 +25,7 @@ export const useFetchDiary = () => {
     queryKey: diaryQueryKeys.byDate(localUser.uid, date),
     enabled: Boolean(localUser.uid),
     queryFn: async (): Promise<Diary[]> =>
-      (
-        (await DiaryClient.getByUidAndDate<Diary>(localUser.uid, date)) ?? []
-      )
+      ((await DiaryClient.getByUidAndDate<Diary>(localUser.uid, date)) ?? [])
         .slice()
         .sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis()),
   });
