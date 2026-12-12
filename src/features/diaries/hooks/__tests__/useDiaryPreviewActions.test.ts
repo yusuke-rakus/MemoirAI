@@ -11,7 +11,7 @@ import type { Diary, DiaryImage } from "@/types/diary/diary";
 
 import { useDiaryPreviewActions } from "../useDiaryPreviewActions";
 
-const renderHook = <Result,>(callback: () => Result) =>
+const renderHook = <Result>(callback: () => Result) =>
   baseRenderHook(callback, { wrapper: QueryTestProvider });
 
 vi.mock("@/lib/service/diaryClient", () => ({
