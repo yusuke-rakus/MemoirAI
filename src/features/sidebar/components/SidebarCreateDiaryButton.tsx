@@ -2,7 +2,7 @@ import * as React from "react";
 import { useNavigate } from "react-router-dom";
 
 import { SidebarPenButton } from "@/components/shared/sidebar/SidebarPenButton";
-import { useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 import { PATHS } from "@/constants/path";
 
 type SidebarCreateDiaryButtonProps = Omit<

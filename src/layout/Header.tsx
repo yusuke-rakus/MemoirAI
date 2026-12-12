@@ -4,7 +4,7 @@ import { AppTooltip } from "@/components/shared/common/AppTooltip";
 import { SidebarPenButton } from "@/components/shared/sidebar/SidebarPenButton";
 import { SidebarSearchButton } from "@/components/shared/sidebar/SidebarSearchButton";
 import { SidebarToggleButton } from "@/components/shared/sidebar/SidebarToggleButton";
-import { useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 import { PATHS } from "@/constants/path";
 import { shortcutLabel } from "@/lib/shortcuts";
 import { useDiarySearchStore } from "@/stores/diarySearchStore";

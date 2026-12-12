@@ -2,11 +2,8 @@ import { act, renderHook } from "@testing-library/react";
 import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import {
-  defaultLocalUser,
-  useLocalUser,
-  UserProvider,
-} from "@/contexts/LocalUserContext";
+import { defaultLocalUser, useLocalUser } from "@/contexts/LocalUserContext";
+import { UserProvider } from "@/contexts/UserProvider";
 import { UserSettingsClient } from "@/lib/service/userSettingsClient";
 
 import { usePrimaryColor } from "../usePrimaryColor";

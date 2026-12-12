@@ -9,8 +9,8 @@ import {
   SidebarMenuSkeleton,
   SidebarMenuSub,
   SidebarMenuSubItem,
-  useSidebar,
 } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 import { PATHS } from "@/constants/path";
 
 import { useFetchDiary } from "../hooks/useFetchDiary";

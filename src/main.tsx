@@ -9,7 +9,7 @@ import { App } from "./App";
 import { UserAppearance } from "./components/shared/common/UserAppearance";
 import { QueryCacheSessionBoundary } from "./components/shared/query/QueryCacheSessionBoundary";
 import { TooltipProvider } from "./components/ui/tooltip";
-import { UserProvider } from "./contexts/LocalUserContext";
+import { UserProvider } from "./contexts/UserProvider";
 import { queryClient } from "./lib/query/queryClient";
 
 const router = createBrowserRouter([
