@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="film.svg">
+<path id="Vector" d="M120 111C148.167 111 171 88.1665 171 60C171 31.8335 148.167 9 120 9C91.8335 9 69 31.8335 69 60C69 88.1665 91.8335 111 120 111Z" fill="#D6D2E5"/>
+<g id="Vector_2">
+<path d="M46 105H194Z" fill="black"/>
+<path d="M46 105H194" stroke-width="1.5" stroke-linecap="round" stroke="#D6D2E5"/>
+</g>
+<path id="Vector_3" d="M174 47H66C63.2386 47 61 49.2386 61 52V95C61 97.7614 63.2386 100 66 100H174C176.761 100 179 97.7614 179 95V52C179 49.2386 176.761 47 174 47Z" fill="#807A95"/>
+<path id="Vector_4" d="M61 49L175 22L180 39L65 66L61 49Z" fill="#A9A1B9"/>
+<g id="Vector_5">
+<path d="M73 47L84 33ZM100 41L111 27ZM128 34L139 21ZM155 28L166 15Z" fill="black"/>
+<path d="M73 47L84 33M100 41L111 27M128 34L139 21M155 28L166 15" stroke-width="8" stroke="#F4F0F6"/>
+</g>
+<g id="Vector_6">
+<path d="M61 67H179Z" fill="black"/>
+<path d="M61 67H179" stroke-width="2" stroke="#F3EEF4"/>
+</g>
+<path id="Vector_7" d="M112 73V92L133 82.5L112 73Z" fill="#F6E5D2"/>
+<g id="Vector_8">
+<path d="M46 91V102ZM40 96H52ZM191 63V74ZM185 68H197Z" fill="black"/>
+<path d="M46 91V102M40 96H52M191 63V74M185 68H197" stroke-width="2" stroke-linecap="round" stroke="#C1A58B"/>
+</g>
+</g>
+</svg>

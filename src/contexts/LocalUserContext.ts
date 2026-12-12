@@ -1,10 +1,8 @@
 import {
   createContext,
   type Dispatch,
-  type ReactNode,
   type SetStateAction,
   useContext,
-  useState,
 } from "react";
 
 import {
@@ -36,17 +34,9 @@ export const defaultLocalUser: LocalUser = {
   markdownEditorEnabled: false,
 };
 
-const LocalUserContext = createContext<UserContextType | undefined>(undefined);
-
-export const UserProvider = ({ children }: { children: ReactNode }) => {
-  const [localUser, setLocalUser] = useState<LocalUser>(defaultLocalUser);
-
-  return (
-    <LocalUserContext.Provider value={{ localUser, setLocalUser }}>
-      {children}
-    </LocalUserContext.Provider>
-  );
-};
+export const LocalUserContext = createContext<UserContextType | undefined>(
+  undefined,
+);
 
 export const useLocalUser = () => {
   const context = useContext(LocalUserContext);

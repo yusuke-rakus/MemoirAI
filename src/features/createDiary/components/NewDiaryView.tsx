@@ -30,7 +30,7 @@ import {
 import { useDiaryCard } from "../hooks/useDiaryCard";
 import { useDiaryDraft } from "../hooks/useDiaryDraft";
 import { useDiaryWritingPrompt } from "../hooks/useDiaryWritingPrompt";
-import { useDiaryDetailStore } from "../provider/DiaryDetailProvider";
+import { useDiaryDetailStore } from "../provider/diaryDetailContext";
 import type { DiarySaveMode } from "../types";
 import { DiaryCreationProgressDialog } from "./DiaryCreationProgressDialog";
 import { DiaryDatePicker } from "./DiaryDatePicker";

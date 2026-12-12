@@ -1,6 +1,5 @@
 import { format } from "date-fns";
 import { ChevronLeft } from "lucide-react";
-import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { DiaryCardSkeleton } from "@/components/shared/diary/DiaryCardSkeleton";
@@ -10,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 import { useFetchDiary } from "../hooks/useFetchDiary";
-import { useDiaryDetailStore } from "../provider/DiaryDetailProvider";
+import { useDiaryDetailStore } from "../provider/diaryDetailContext";
 import type { DiaryDetailNavigationState } from "../types";
 import { DiaryPreviewCard } from "./DiaryPreviewCard";
 import { EmptyDiaries } from "./EmptyDiaries";
@@ -34,13 +33,6 @@ export const DiariesView = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const returnTo = getReturnTo(location.state);
-
-  useEffect(() => {
-    if (!window.location.hash || diaries.length === 0) return;
-    const target = document.getElementById(window.location.hash.slice(1));
-    target?.scrollIntoView({ block: "start" });
-    target?.focus();
-  }, [diaries]);
 
   return (
     <div

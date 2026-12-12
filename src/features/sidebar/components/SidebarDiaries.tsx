@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 import { ChevronDown, Loader2, MessageSquareDashed } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 import {
   SidebarGroupLabel,
@@ -9,15 +9,14 @@ import {
   SidebarMenuSkeleton,
   SidebarMenuSub,
   SidebarMenuSubItem,
-  useSidebar,
 } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 import { PATHS } from "@/constants/path";
 
 import { useFetchDiary } from "../hooks/useFetchDiary";
 import { SidebarFavorites } from "./SidebarFavorites";
 
 export const SidebarDiaries = () => {
-  const location = useLocation();
   const { diaries, isLoading, loadMore, hasMore, isLoadingMore } =
     useFetchDiary();
   const { isMobile, setOpenMobile } = useSidebar();
@@ -44,16 +43,11 @@ export const SidebarDiaries = () => {
         ) : diaries.length > 0 ? (
           <>
             {diaries.map((diary) => {
-              const href = `${PATHS.diaries.path}/${format(diary.date.toDate(), "yyyy-MM-dd")}#diary-${diary.id}`;
-              const isActive = `${location.pathname}${location.hash}` === href;
+              const href = `${PATHS.diaries.path}/${format(diary.date.toDate(), "yyyy-MM-dd")}`;
               return (
                 <SidebarMenuSubItem key={diary.id}>
-                  <SidebarMenuButton asChild isActive={isActive}>
-                    <Link
-                      to={href}
-                      aria-current={isActive ? "page" : undefined}
-                      onClick={handleNavigation}
-                    >
+                  <SidebarMenuButton asChild>
+                    <Link to={href} onClick={handleNavigation}>
                       <span className="truncate text-xs">{diary.title}</span>
                     </Link>
                   </SidebarMenuButton>

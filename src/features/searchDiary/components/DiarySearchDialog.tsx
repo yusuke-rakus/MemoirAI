@@ -17,7 +17,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
-import { useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 import { tagBgMap } from "@/constants/tagColors";
 import { useLocalUser } from "@/contexts/LocalUserContext";
 import { diaryQueryKeys } from "@/lib/query/queryKeys";
@@ -108,9 +108,7 @@ export const DiarySearchDialog = () => {
     setQuery("");
     setDebouncedQuery("");
     if (isMobile) setOpenMobile(false);
-    navigate(
-      `/diaries/${format(diary.date.toDate(), "yyyy-MM-dd")}#diary-${diary.id}`,
-    );
+    navigate(`/diaries/${format(diary.date.toDate(), "yyyy-MM-dd")}`);
   };
 
   const openSharedDiary = () => {

@@ -7,7 +7,7 @@ import { diaryQueryKeys } from "@/lib/query/queryKeys";
 import { DiaryClient } from "@/lib/service/diaryClient";
 import type { Diary } from "@/types/diary/diary";
 
-import { useDiaryDetailStore } from "../provider/DiaryDetailProvider";
+import { useDiaryDetailStore } from "../provider/diaryDetailContext";
 import { useInitialDiaryDate } from "./useInitialDiaryDate";
 
 export const useFetchDiary = () => {
@@ -25,9 +25,7 @@ export const useFetchDiary = () => {
     queryKey: diaryQueryKeys.byDate(localUser.uid, date),
     enabled: Boolean(localUser.uid),
     queryFn: async (): Promise<Diary[]> =>
-      (
-        (await DiaryClient.getByUidAndDate<Diary>(localUser.uid, date)) ?? []
-      )
+      ((await DiaryClient.getByUidAndDate<Diary>(localUser.uid, date)) ?? [])
         .slice()
         .sort((a, b) => b.createdAt.toMillis() - a.createdAt.toMillis()),
   });

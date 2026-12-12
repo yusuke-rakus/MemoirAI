@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="shopping.svg">
+<path id="Vector" d="M120 111C148.167 111 171 88.1665 171 60C171 31.8335 148.167 9 120 9C91.8335 9 69 31.8335 69 60C69 88.1665 91.8335 111 120 111Z" fill="#E8D5CD"/>
+<g id="Vector_2">
+<path d="M46 105H194Z" fill="black"/>
+<path d="M46 105H194" stroke-width="1.5" stroke-linecap="round" stroke="#E8D5CD"/>
+</g>
+<path id="Vector_3" d="M62 48H128L136 102H54L62 48Z" fill="#B89182"/>
+<path id="Vector_4" d="M80 48V38C80 30 85 26 95 26C105 26 110 30 110 38V48" stroke-width="4" stroke-linecap="round" stroke="#99796E"/>
+<path id="Vector_5" d="M125 63H176L184 102H117L125 63Z" fill="#95A59B"/>
+<path id="Vector_6" d="M139 63V55C139 48.3333 142.667 45 150 45C158 45 162 48.3333 162 55V63" stroke-width="3" stroke-linecap="round" stroke="#748B7D"/>
+<path id="Vector_7" d="M94 83L101 73L108 83L101 93L94 83Z" fill="#F5E7D9"/>
+</g>
+</svg>

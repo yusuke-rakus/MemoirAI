@@ -1,4 +1,8 @@
-import { act, renderHook as baseRenderHook, waitFor } from "@testing-library/react";
+import {
+  act,
+  renderHook as baseRenderHook,
+  waitFor,
+} from "@testing-library/react";
 import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -14,7 +18,7 @@ import type { Favorite } from "@/types/favorite";
 
 import { useFetchFavoriteDiaries } from "../useFetchFavoriteDiaries";
 
-const renderHook = <Result,>(callback: () => Result) =>
+const renderHook = <Result>(callback: () => Result) =>
   baseRenderHook(callback, { wrapper: QueryTestProvider });
 
 vi.mock("@/contexts/LocalUserContext", () => ({

@@ -5,7 +5,7 @@ import { diaryQueryKeys } from "@/lib/query/queryKeys";
 import { DiaryClient } from "@/lib/service/diaryClient";
 import type { Diary } from "@/types/diary/diary";
 
-import { useCurrentDateStore } from "../provider/CurrentDateProvider";
+import { useCurrentDateStore } from "../provider/currentDateContext";
 
 export const useDiaryList = () => {
   const { localUser } = useLocalUser();

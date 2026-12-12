@@ -39,7 +39,7 @@ export const DiaryItem = (props: DiaryItemProps) => {
 
   return (
     <Link
-      to={`${PATHS.diaries.path}/${dateStr}#diary-${diary.id}`}
+      to={`${PATHS.diaries.path}/${dateStr}`}
       state={state}
       className="block rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
     >

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="240" height="120" viewBox="0 0 240 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="cafe.svg">
+<path id="Vector" d="M120 111C148.167 111 171 88.1665 171 60C171 31.8335 148.167 9 120 9C91.8335 9 69 31.8335 69 60C69 88.1665 91.8335 111 120 111Z" fill="#E9D4BD"/>
+<g id="Vector_2">
+<path d="M46 105H194Z" fill="black"/>
+<path d="M46 105H194" stroke-width="1.5" stroke-linecap="round" stroke="#E9D4BD"/>
+</g>
+<path id="Vector_3" d="M115 103C151.451 103 181 98.9706 181 94C181 89.0294 151.451 85 115 85C78.5492 85 49 89.0294 49 94C49 98.9706 78.5492 103 115 103Z" fill="#D9B99B"/>
+<path id="Vector_4" d="M68 45H143V70C143 84.6667 130.667 92 106 92C80.6667 92 68 84.6667 68 70V45Z" fill="#B68463"/>
+<path id="Vector_5" d="M143 50H157C168.333 50 173.333 55 172 65C170.667 73 161.667 76.6667 145 76" stroke-width="8" stroke="#B68463"/>
+<path id="Vector_6" d="M105.5 54C126.211 54 143 49.9706 143 45C143 40.0294 126.211 36 105.5 36C84.7893 36 68 40.0294 68 45C68 49.9706 84.7893 54 105.5 54Z" fill="#E9CEB0"/>
+<path id="Vector_7" d="M105.5 51.5C122.069 51.5 135.5 49.0376 135.5 46C135.5 42.9624 122.069 40.5 105.5 40.5C88.9315 40.5 75.5 42.9624 75.5 46C75.5 49.0376 88.9315 51.5 105.5 51.5Z" fill="#8B644D"/>
+<path id="Vector_8" d="M88 31C82 25.6667 82 20 88 14M106 31C100 25.6667 100 20 106 14M124 31C118 25.6667 118 20 124 14" stroke-width="2" stroke-linecap="round" stroke="#B9A38B"/>
+<path id="Vector_9" d="M176 86L186 96L161 100L151 91L176 86Z" fill="#E1BA80"/>
+</g>
+</svg>

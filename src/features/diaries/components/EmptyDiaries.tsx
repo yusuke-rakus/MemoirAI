@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/empty";
 import { PATHS } from "@/constants/path";
 
-import { useDiaryDetailStore } from "../provider/DiaryDetailProvider";
+import { useDiaryDetailStore } from "../provider/diaryDetailContext";
 
 export function EmptyDiaries() {
   const navigate = useNavigate();

@@ -1,20 +1,11 @@
-import {
-  createContext,
-  type ReactNode,
-  useContext,
-  useEffect,
-  useRef,
-} from "react";
-import { useStore } from "zustand";
+import { type ReactNode, useEffect, useRef } from "react";
 import type { StoreApi } from "zustand/vanilla";
 
 import {
   createCurrentDateStore,
   type CurrentDateState,
 } from "../store/currentDateStore";
-
-const CurrentDateStoreContext =
-  createContext<StoreApi<CurrentDateState> | null>(null);
+import { CurrentDateStoreContext } from "./currentDateContext";
 
 type Props = {
   initialDate: Date;
@@ -37,15 +28,4 @@ export const CurrentDateProvider = ({ initialDate, children }: Props) => {
       {children}
     </CurrentDateStoreContext.Provider>
   );
-};
-
-export const useCurrentDateStore = (): CurrentDateState => {
-  const store = useContext(CurrentDateStoreContext);
-  if (!store) {
-    throw new Error(
-      "useCurrentDateStore must be used within CurrentDateProvider",
-    );
-  }
-
-  return useStore(store);
 };

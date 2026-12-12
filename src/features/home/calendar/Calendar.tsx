@@ -13,7 +13,7 @@ import { matchesShortcut, shortcutSurfaceAvailable } from "@/lib/shortcuts";
 import { cn } from "@/lib/utils";
 import type { Diary } from "@/types/diary/diary";
 
-import { useCurrentDateStore } from "../provider/CurrentDateProvider";
+import { useCurrentDateStore } from "../provider/currentDateContext";
 import { useCalendarKeyboard } from "./useCalendarKeyboard";
 
 interface Event {
