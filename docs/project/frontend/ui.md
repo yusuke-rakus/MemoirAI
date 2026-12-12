@@ -10,6 +10,8 @@
 - responsiveは既存の`sm` / `md` breakpointと`useIsMobile`を参照します。
 - 認証済み画面は`md`未満で48px高のモバイルヘッダーを表示し、`md`以上はサイドバーへ操作を集約する。サイドバー閉鎖時は左上の小型操作群とコンテンツ用の左余白を表示する。
 - diary preview / 共有表示はCard、`DiaryImageGrid`、本文、tagを再利用しますが、app共通card layoutではありません。
+- 日付別詳細の[日記カード](../../../src/features/diaries/components/DiaryPreviewCard.tsx)は写真カルーセルを優先します。写真がない場合はタグを保存順に調べ、最初に該当したテーマを使います。各タグは前後の空白・全角半角・英字の大小をそろえ、完全一致に続いて複合タグ用キーワードを照合します。複数のキーワードを含むタグでは最初に現れる語を使い、位置が同じなら長い語を優先します。該当するタグがない場合やSVGの読み込みに失敗した場合は通常カードを表示します。
+- テーマ追加時は[テーマ定義](../../../src/features/diaries/lib/diaryThemes.ts)にID・背景色・照合する語句を登録し、[素材ディレクトリ](../../../src/features/diaries/assets/themes)へ `{themeId}.svg`（240 × 120）を置きます。「本」「花」のように別の語にも含まれる語は完全一致用に登録します。「朝散歩」のような複合タグからも拾う語は複合タグ用キーワードに登録します。
 - sidebarのお気に入り欄はshadcn / Radix `Collapsible`で初期閉鎖し、展開時に登録日の新しい順で10件ずつ表示します。favoriteと自分の日記は同じ一覧scroll領域を使います。
 - themeは独自`useTheme`がdocument classを操作します。Sonnerは`next-themes/useTheme`を参照しますが、rootに`ThemeProvider`はありません。CSSはOKLCH・旧HSL・dark tokenが併存し、`tailwind.config.js`にも`hsl(var(...))`が残ります。FullCalendarの`--fc-border-color`は`--border`へ接続済みですが、同CSSに`hsl(var(...))`と`var(...)`が併存します。
 - spacing tokenと正式なtypography scaleは確立していません。
