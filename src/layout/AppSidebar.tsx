@@ -14,8 +14,8 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
-  useSidebar,
 } from "@/components/ui/sidebar";
+import { useSidebar } from "@/components/ui/sidebar-context";
 import { PATHS } from "@/constants/path";
 import { defaultLocalUser, useLocalUser } from "@/contexts/LocalUserContext";
 import { DiaryItems } from "@/features/sidebar";

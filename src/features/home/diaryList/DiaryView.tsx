@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 import { useDiaryList } from "../hooks/useDiaryList";
-import { useCurrentDateStore } from "../provider/CurrentDateProvider";
+import { useCurrentDateStore } from "../provider/currentDateContext";
 import { DiaryListSkeleton } from "./components/DiaryListSkeleton";
 import { Diaries } from "./Diaries";
 

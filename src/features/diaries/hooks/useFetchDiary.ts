@@ -7,7 +7,7 @@ import { diaryQueryKeys } from "@/lib/query/queryKeys";
 import { DiaryClient } from "@/lib/service/diaryClient";
 import type { Diary } from "@/types/diary/diary";
 
-import { useDiaryDetailStore } from "../provider/DiaryDetailProvider";
+import { useDiaryDetailStore } from "../provider/diaryDetailContext";
 import { useInitialDiaryDate } from "./useInitialDiaryDate";
 
 export const useFetchDiary = () => {

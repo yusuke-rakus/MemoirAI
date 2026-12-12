@@ -1,14 +1,11 @@
-import { createContext, type ReactNode, useContext, useRef } from "react";
-import { useStore } from "zustand";
+import { type ReactNode, useRef } from "react";
 import type { StoreApi } from "zustand/vanilla";
 
 import {
   createDiaryDetailStore,
   type DiaryDetailState,
 } from "../store/diaryDetailStore";
-
-const DiaryDetailStoreContext =
-  createContext<StoreApi<DiaryDetailState> | null>(null);
+import { DiaryDetailStoreContext } from "./diaryDetailContext";
 
 type Props = {
   initialDate: Date;
@@ -27,15 +24,4 @@ export const DiaryDetailProvider = ({ initialDate, children }: Props) => {
       {children}
     </DiaryDetailStoreContext.Provider>
   );
-};
-
-export const useDiaryDetailStore = (): DiaryDetailState => {
-  const store = useContext(DiaryDetailStoreContext);
-  if (!store) {
-    throw new Error(
-      "useDiaryDetailStore must be used within DiaryDetailProvider",
-    );
-  }
-
-  return useStore(store);
 };

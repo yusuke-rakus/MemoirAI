@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 import { useFetchDiary } from "../hooks/useFetchDiary";
-import { useDiaryDetailStore } from "../provider/DiaryDetailProvider";
+import { useDiaryDetailStore } from "../provider/diaryDetailContext";
 import type { DiaryDetailNavigationState } from "../types";
 import { DiaryPreviewCard } from "./DiaryPreviewCard";
 import { EmptyDiaries } from "./EmptyDiaries";
