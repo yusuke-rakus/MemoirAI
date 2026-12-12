@@ -92,7 +92,7 @@
     "tsx": "^4.23.10",
     "tw-animate-css": "^1.2.9",
     "typescript": "~6.0.2",
-    "typescript-eslint": "^8.30.1",
+    "typescript-eslint": "^8.75.0",
     "vite": "^8.1.6",
     "vitest": "^4.1.12"
   }
