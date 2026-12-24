@@ -19,6 +19,13 @@
 - LoginはGoogleログイン、ゲスト作成、利用規約への導線を表示します。Walter名義の作例で本文の入力とAIによるタイトル・タグ付けを紹介し、カレンダーと月別一覧のプレビューをタブで切り替えられます。
 - キーボードfocusは`focus-visible`で表示し、reduced-motion時は装飾animationとsmooth scrollを抑止します。
 
+## Motion
+
+- [作成画面](../../../src/features/createDiary/components/editor/DiaryCardEditor.tsx)の「写真・タグ」と[お気に入り](../../../src/features/sidebar/components/SidebarFavorites.tsx)は開閉時に高さを変え、追加・削除された項目をアニメーションで示します。写真をドロップして追加できた場合は欄を開きます。
+- [ホーム](../../../src/features/home/index.tsx)では年月の移動方向に合わせて表示をスライドし、タブの下線を移動します。[日付選択](../../../src/features/home/calendar/calendar.css)は背景を広げて示し、[検索結果](../../../src/features/searchDiary/components/DiarySearchDialog.tsx)は確定時にフェードインします。
+- [日別一覧](../../../src/features/diaries/components/DiariesView.tsx)では削除されたカードを縮めます。[生成イラスト](../../../src/components/shared/diary/DiaryIllustration.tsx)は読み込み後にぼかしを解除します。ログイン時は[保存後の遷移情報](routing.md#navigation-sources)で生成画像を識別し、保存済みの写真からは推測しません。
+- [共有リンクのコピー](../../../src/components/shared/diary/CopyLinkLabel.tsx)はコピー成功時だけチェックに切り替わります。
+
 ## Interaction patterns
 
 - 2-action Dialog: footerは`flex-row gap-2 sm:gap-0`、buttonは`flex-1 sm:flex-none`。
