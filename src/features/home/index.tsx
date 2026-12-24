@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useLayoutEffect, useRef } from "react";
 import {
   Navigate,
   useLocation,
@@ -20,21 +21,28 @@ export const HomePage = () => {
   const initialDate = useInitialDiaryDate();
   const { year, month } = useParams();
 
-  const [tabValue, setTabValue] = useState<string>();
-  useEffect(() => {
-    for (const tab of tabs) {
-      const basePath = tab.value.endsWith("/")
-        ? tab.value.slice(0, -1)
-        : tab.value;
-      if (
-        location.pathname === basePath ||
-        location.pathname.startsWith(`${basePath}/`)
-      ) {
-        setTabValue(tab.value);
-        return;
-      }
-    }
-  }, [location.pathname, tabs]);
+  const tabValue = tabs.find((tab) =>
+    location.pathname.startsWith(tab.value + "/"),
+  )?.value;
+  const reduced = useReducedMotion();
+  const panel = useRef<HTMLDivElement>(null);
+  const monthTime = initialDate.getTime();
+  const previous = useRef({ monthTime, tabValue });
+  useLayoutEffect(() => {
+    const last = previous.current;
+    previous.current = { monthTime, tabValue };
+    if (reduced || !panel.current) return;
+    const direction = Math.sign(monthTime - last.monthTime);
+    if (!direction && last.tabValue === tabValue) return;
+    const animation = panel.current.animate(
+      [
+        { opacity: 0, transform: `translateX(${direction * 36}px)` },
+        { opacity: 1, transform: "translateX(0)" },
+      ],
+      { duration: direction ? 250 : 180, easing: "ease-out" },
+    );
+    return () => animation.cancel();
+  }, [monthTime, tabValue, reduced]);
 
   const navigate = useNavigate();
   const handleClickTab = (tab: string) => {
@@ -59,7 +67,7 @@ export const HomePage = () => {
     <CurrentDateProvider key={`${year}-${month}`} initialDate={initialDate}>
       <Tabs
         value={tabValue}
-        onValueChange={setTabValue}
+        onValueChange={handleClickTab}
         className="mx-auto w-full gap-0"
       >
         <div className="sticky top-0 z-20 -mx-2 w-[calc(100%+1rem)] bg-background">
@@ -75,13 +83,20 @@ export const HomePage = () => {
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  onClick={() => handleClickTab(tab.value)}
-                  className="h-full rounded-none border-t-0 border-r-0 border-b-2 border-l-0 text-muted-foreground transition-all duration-250 data-[state=active]:border-foreground data-[state=active]:bg-inherit data-[state=active]:text-foreground data-[state=active]:shadow-none"
+                  className="relative h-full rounded-none border-0 text-muted-foreground transition-colors duration-200 data-[state=active]:bg-inherit data-[state=active]:text-foreground data-[state=active]:shadow-none"
                 >
                   <code className="flex items-center gap-1 text-[16px]">
                     {tab.icon}
                     {tab.name}
                   </code>
+                  {tabValue === tab.value && (
+                    <motion.span
+                      aria-hidden="true"
+                      layoutId={reduced ? undefined : "home-tab"}
+                      className="absolute inset-x-0 bottom-0 h-0.5 bg-foreground"
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                    />
+                  )}
                 </TabsTrigger>
               );
             })}
@@ -92,9 +107,11 @@ export const HomePage = () => {
           <TabsContent
             key={tab.value}
             value={tab.value}
-            className="w-full pt-6"
+            className="w-full overflow-x-clip pt-6"
           >
-            {tab.component}
+            <div ref={tab.value === tabValue ? panel : undefined}>
+              {tab.component}
+            </div>
           </TabsContent>
         ))}
       </Tabs>

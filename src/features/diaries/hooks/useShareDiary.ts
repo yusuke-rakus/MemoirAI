@@ -131,26 +131,30 @@ export const useShareDiary = (diary: Diary, enabled = false) => {
     }
   }, [diary, queryClient, shareId]);
 
-  const copyShareLink = useCallback(async () => {
-    setIsSharing(true);
-    try {
-      const shareUrl = await publishShareUrl();
-      const copied = await copyToClipboard(shareUrl);
+  const copyShareLink = useCallback(
+    async (onCopied?: () => void) => {
+      setIsSharing(true);
+      try {
+        const shareUrl = await publishShareUrl();
+        const copied = await copyToClipboard(shareUrl);
 
-      if (copied) {
-        toast.success("共有リンクをコピーしました");
-      } else {
-        toast.warning(
-          "公開しましたがリンクをコピーできませんでした。共有画面のリンク欄からコピーしてください。",
-        );
+        if (copied) {
+          onCopied?.();
+          toast.success("共有リンクをコピーしました");
+        } else {
+          toast.warning(
+            "公開しましたがリンクをコピーできませんでした。共有画面のリンク欄からコピーしてください。",
+          );
+        }
+      } catch (error) {
+        console.error("Failed to share diary", error);
+        toast.error("共有リンクの作成に失敗しました");
+      } finally {
+        setIsSharing(false);
       }
-    } catch (error) {
-      console.error("Failed to share diary", error);
-      toast.error("共有リンクの作成に失敗しました");
-    } finally {
-      setIsSharing(false);
-    }
-  }, [publishShareUrl]);
+    },
+    [publishShareUrl],
+  );
 
   const shareToLine = useCallback(async () => {
     const lineWindow = window.open("", "_blank");

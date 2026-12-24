@@ -2,6 +2,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 
+import { DiaryIllustration } from "@/components/shared/diary/DiaryIllustration";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -11,9 +12,13 @@ import { DiaryImagePreviewDialog } from "./DiaryImagePreviewDialog";
 
 type DiaryImageGridProps = {
   images?: DiaryImage[];
+  illustrationIds?: string[];
 };
 
-export const DiaryImageGrid = ({ images }: DiaryImageGridProps) => {
+export const DiaryImageGrid = ({
+  images,
+  illustrationIds,
+}: DiaryImageGridProps) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [previewImageIndex, setPreviewImageIndex] = useState<number | null>(
     null,
@@ -83,17 +88,29 @@ export const DiaryImageGrid = ({ images }: DiaryImageGridProps) => {
                           className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl"
                         />
                       )}
-                      <img
-                        src={image.downloadURL}
-                        alt={`日記の画像 ${index + 1}`}
-                        loading="lazy"
-                        className={cn(
-                          "relative h-full w-full",
-                          image.height > image.width
-                            ? "object-contain"
-                            : "object-cover",
-                        )}
-                      />
+                      {illustrationIds?.includes(image.id) ? (
+                        <DiaryIllustration
+                          src={image.downloadURL}
+                          className={cn(
+                            "relative h-full w-full",
+                            image.height > image.width
+                              ? "object-contain"
+                              : "object-cover",
+                          )}
+                        />
+                      ) : (
+                        <img
+                          src={image.downloadURL}
+                          alt={`日記の画像 ${index + 1}`}
+                          loading="lazy"
+                          className={cn(
+                            "relative h-full w-full",
+                            image.height > image.width
+                              ? "object-contain"
+                              : "object-cover",
+                          )}
+                        />
+                      )}
                     </button>
                   </div>
                 ))}

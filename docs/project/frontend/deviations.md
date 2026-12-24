@@ -7,7 +7,6 @@
 - sharedDiary → login (`LoginHeader`)
 - sharedDiary → createDiary (`DiaryTag`)、diaries (`DiaryImageGrid`)
 - diaries → createDiary (`DiaryTag`)
-- home → diaries (`DiaryDetailNavigationState`)
 - layout → sidebar (`AppSidebar`)、searchDiary (`MainLayout`)
 
 ## Component to gateway / SDK

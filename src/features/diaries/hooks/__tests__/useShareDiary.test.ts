@@ -126,10 +126,11 @@ describe("useShareDiary", () => {
     });
 
     const { result } = renderHook(() => useShareDiary(diary));
+    const onCopied = vi.fn();
     let copyPromise: Promise<void> | undefined;
 
     act(() => {
-      copyPromise = result.current.copyShareLink();
+      copyPromise = result.current.copyShareLink(onCopied);
     });
 
     expect(result.current.isSharing).toBe(true);
@@ -143,6 +144,7 @@ describe("useShareDiary", () => {
     expect(writeText).toHaveBeenCalledWith(
       "https://memoir.test/shared/share-1",
     );
+    expect(onCopied).toHaveBeenCalledOnce();
     expect(toastSuccessMock).toHaveBeenCalledWith("共有リンクをコピーしました");
     expect(result.current.isSharing).toBe(false);
   });
@@ -168,9 +170,11 @@ describe("useShareDiary", () => {
       clipboard: { writeText: vi.fn().mockRejectedValue(new Error("denied")) },
     });
     const { result } = renderHook(() => useShareDiary(diary));
+    const onCopied = vi.fn();
     await act(async () => {
-      await result.current.copyShareLink();
+      await result.current.copyShareLink(onCopied);
     });
+    expect(onCopied).not.toHaveBeenCalled();
     await waitFor(() =>
       expect(result.current.activeShareId).toBe("share-denied"),
     );

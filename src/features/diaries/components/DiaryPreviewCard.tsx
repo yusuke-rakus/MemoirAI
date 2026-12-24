@@ -1,7 +1,6 @@
 import { format, isSameDay } from "date-fns";
 import {
   Ellipsis,
-  Link,
   Loader2,
   Pencil,
   Share2,
@@ -9,9 +8,11 @@ import {
   Trash2,
   Unlink,
 } from "lucide-react";
+import { useIsPresent } from "motion/react";
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { CopyLinkLabel } from "@/components/shared/diary/CopyLinkLabel";
 import { DiaryMarkdown } from "@/components/shared/diary/DiaryMarkdown";
 import LineIcon from "@/components/shared/Icons/LineIcon";
 import XIcon from "@/components/shared/Icons/XIcon";
@@ -36,6 +37,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { PATHS } from "@/constants/path";
+import { useCopyFeedback } from "@/hooks/useCopyFeedback";
 import {
   formatDiaryUpdatedAt,
   getDiaryUpdatedAt,
@@ -58,14 +60,18 @@ import { DiaryUnshareDialog } from "./DiaryUnshareDialog";
 
 type DiaryPreviewCardProps = {
   diary: Diary;
+  illustrationIds: string[];
   onCompleted: () => Promise<void>;
 };
 
 export const DiaryPreviewCard = ({
   diary,
+  illustrationIds,
   onCompleted,
 }: DiaryPreviewCardProps) => {
   const navigate = useNavigate();
+  const present = useIsPresent();
+  const { copiedId, setCopiedId } = useCopyFeedback();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
@@ -155,7 +161,10 @@ export const DiaryPreviewCard = ({
       >
         {hasImages && (
           <CardContent className="px-0 pb-0">
-            <DiaryImageGrid images={diary.images} />
+            <DiaryImageGrid
+              images={diary.images}
+              illustrationIds={illustrationIds}
+            />
           </CardContent>
         )}
         {headerTheme && (
@@ -222,12 +231,13 @@ export const DiaryPreviewCard = ({
                       <DropdownMenuItem
                         className="justify-start"
                         disabled={isSharing}
-                        onSelect={() => {
-                          void copyShareLink();
+                        onSelect={(event) => {
+                          event.preventDefault();
+                          setCopiedId(null);
+                          void copyShareLink(() => setCopiedId(diary.id));
                         }}
                       >
-                        <Link />
-                        リンクをコピー
+                        <CopyLinkLabel copied={copiedId === diary.id} />
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
@@ -356,7 +366,7 @@ export const DiaryPreviewCard = ({
       />
       <DiaryDeleteDialog
         title={diary.title}
-        isOpen={isDeleteDialogOpen}
+        isOpen={present && isDeleteDialogOpen}
         isDeleting={isDeleting}
         onOpenChange={setIsDeleteDialogOpen}
         onDelete={handleDelete}

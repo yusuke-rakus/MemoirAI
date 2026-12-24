@@ -1,6 +1,7 @@
 import { format } from "date-fns";
 import { Tag } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { useReducedMotion } from "motion/react";
+import { Link, useLocation, useViewTransitionState } from "react-router-dom";
 
 import { DiaryMarkdown } from "@/components/shared/diary/DiaryMarkdown";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
@@ -11,13 +12,14 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PATHS } from "@/constants/path";
-import type { DiaryDetailNavigationState } from "@/features/diaries/types";
+import { useTransitionNavigate } from "@/contexts/TransitionNavigation";
 import {
   formatDiaryUpdatedAt,
   getDiaryUpdatedAt,
 } from "@/lib/formatDiaryUpdatedAt";
 import { getDiaryImageAspectRatio } from "@/lib/getDiaryImageAspectRatio";
 import type { Diary } from "@/types/diary/diary";
+import type { DiaryDetailNavigationState } from "@/types/diary/navigation";
 
 import { DayIcon } from "./DayIcon";
 import { DiaryTag } from "./DiaryTag";
@@ -33,13 +35,37 @@ export const DiaryItem = (props: DiaryItemProps) => {
   const updatedAt = getDiaryUpdatedAt(diary);
 
   const dateStr = format(diary.date.toDate(), "yyyy-MM-dd");
+  const destination = `${PATHS.diaries.path}/${dateStr}`;
+  const reduced = useReducedMotion();
+  const navigate = useTransitionNavigate();
+  const transitioning = useViewTransitionState(destination);
   const state = {
+    diaryId: diary.id,
     returnTo: location.pathname,
   } satisfies DiaryDetailNavigationState;
 
   return (
     <Link
-      to={`${PATHS.diaries.path}/${dateStr}`}
+      to={destination}
+      onClick={(event) => {
+        if (
+          reduced ||
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.ctrlKey ||
+          event.metaKey ||
+          event.shiftKey ||
+          event.altKey
+        )
+          return;
+        event.preventDefault();
+        void navigate(destination, { state, viewTransition: true });
+      }}
+      style={
+        transitioning
+          ? { viewTransitionName: `diary-${CSS.escape(diary.id)}` }
+          : undefined
+      }
       state={state}
       className="block rounded-sm focus-visible:ring-2 focus-visible:ring-ring"
     >

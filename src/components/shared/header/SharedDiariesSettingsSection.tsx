@@ -1,10 +1,11 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
-import { BookOpen, Copy, Ellipsis, Eye, Unlink } from "lucide-react";
+import { BookOpen, Ellipsis, Eye, Unlink } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
+import { CopyLinkLabel } from "@/components/shared/diary/CopyLinkLabel";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -27,6 +28,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useCopyFeedback } from "@/hooks/useCopyFeedback";
 import { diaryQueryKeys, sharedDiaryQueryKeys } from "@/lib/query/queryKeys";
 import {
   SharedDiaryClient,
@@ -59,11 +61,14 @@ export const SharedDiariesSettingsSection = ({ uid }: Props) => {
     null,
   );
   const [isUnsharing, setIsUnsharing] = useState(false);
+  const { copiedId, setCopiedId } = useCopyFeedback();
   const copyLink = async (shareId: string) => {
+    setCopiedId(null);
     try {
       await navigator.clipboard.writeText(
         `${window.location.origin}/shared/${shareId}`,
       );
+      setCopiedId(shareId);
       toast.success("共有リンクをコピーしました");
     } catch {
       toast.error(
@@ -195,8 +200,9 @@ export const SharedDiariesSettingsSection = ({ uid }: Props) => {
                         className="h-auto min-h-9 min-w-0 justify-start text-left whitespace-normal"
                         onClick={() => void copyLink(sharedDiary.sharedDiaryId)}
                       >
-                        <Copy />
-                        <span className="min-w-0">リンクをコピー</span>
+                        <CopyLinkLabel
+                          copied={copiedId === sharedDiary.sharedDiaryId}
+                        />
                       </Button>
                     </div>
                   </PopoverContent>
