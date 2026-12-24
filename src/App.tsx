@@ -1,7 +1,8 @@
 import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
 
 import { PATHS } from "@/constants/path";
+import { TransitionNavigation } from "@/contexts/TransitionNavigation";
 
 import { LoadingScreen } from "./components/shared/common/LoadingScreen";
 import { NotificationToaster } from "./components/shared/common/NotificationToaster";
@@ -52,10 +53,11 @@ const LegalPage = lazy(() =>
 );
 
 export const App = () => {
+  const navigate = useNavigate();
   const { dateParamString, yearMonth } = useInitialDateStore();
 
   return (
-    <>
+    <TransitionNavigation.Provider value={navigate}>
       <NotificationToaster />
       <Suspense fallback={<LoadingScreen variant="page" />}>
         <Routes>
@@ -137,6 +139,6 @@ export const App = () => {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-    </>
+    </TransitionNavigation.Provider>
   );
 };
