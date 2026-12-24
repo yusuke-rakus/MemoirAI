@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 import { ChevronLeft } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { DiaryCardSkeleton } from "@/components/shared/diary/DiaryCardSkeleton";
@@ -33,6 +34,7 @@ export const DiariesView = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const returnTo = getReturnTo(location.state);
+  const reduced = useReducedMotion();
 
   return (
     <div
@@ -77,18 +79,35 @@ export const DiariesView = () => {
               再試行
             </Button>
           </div>
-        ) : diaries.length > 0 ? (
-          <FadeContent key={format(date, "yyyy-MM-dd")} className="space-y-4">
-            {diaries.map((diary) => (
-              <DiaryPreviewCard
-                key={diary.id}
-                diary={diary}
-                onCompleted={refetch}
-              />
-            ))}
-          </FadeContent>
         ) : (
-          <EmptyDiaries />
+          <FadeContent key={format(date, "yyyy-MM-dd")}>
+            <AnimatePresence initial={false}>
+              {diaries.map((diary) => (
+                <motion.div
+                  key={diary.id}
+                  className="origin-top not-last:pb-4"
+                  exit={
+                    reduced
+                      ? undefined
+                      : {
+                          opacity: 0,
+                          scale: 0.96,
+                          height: 0,
+                          paddingBottom: 0,
+                          overflow: "hidden",
+                        }
+                  }
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                >
+                  <DiaryPreviewCard
+                    diary={diary}
+                    onCompleted={refetch}
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {diaries.length === 0 && <EmptyDiaries />}
+          </FadeContent>
         )}
       </div>
     </div>

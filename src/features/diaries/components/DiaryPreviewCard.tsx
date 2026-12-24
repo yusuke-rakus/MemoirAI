@@ -8,6 +8,7 @@ import {
   Trash2,
   Unlink,
 } from "lucide-react";
+import { useIsPresent } from "motion/react";
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -67,6 +68,7 @@ export const DiaryPreviewCard = ({
   onCompleted,
 }: DiaryPreviewCardProps) => {
   const navigate = useNavigate();
+  const present = useIsPresent();
   const { copiedId, setCopiedId } = useCopyFeedback();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -359,7 +361,7 @@ export const DiaryPreviewCard = ({
       />
       <DiaryDeleteDialog
         title={diary.title}
-        isOpen={isDeleteDialogOpen}
+        isOpen={present && isDeleteDialogOpen}
         isDeleting={isDeleting}
         onOpenChange={setIsDeleteDialogOpen}
         onDelete={handleDelete}
