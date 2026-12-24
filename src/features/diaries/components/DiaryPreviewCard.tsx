@@ -1,7 +1,6 @@
 import { format, isSameDay } from "date-fns";
 import {
   Ellipsis,
-  Link,
   Loader2,
   Pencil,
   Share2,
@@ -12,6 +11,7 @@ import {
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { CopyLinkLabel } from "@/components/shared/diary/CopyLinkLabel";
 import { DiaryMarkdown } from "@/components/shared/diary/DiaryMarkdown";
 import LineIcon from "@/components/shared/Icons/LineIcon";
 import XIcon from "@/components/shared/Icons/XIcon";
@@ -36,6 +36,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { PATHS } from "@/constants/path";
+import { useCopyFeedback } from "@/hooks/useCopyFeedback";
 import {
   formatDiaryUpdatedAt,
   getDiaryUpdatedAt,
@@ -66,6 +67,7 @@ export const DiaryPreviewCard = ({
   onCompleted,
 }: DiaryPreviewCardProps) => {
   const navigate = useNavigate();
+  const { copiedId, setCopiedId } = useCopyFeedback();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
@@ -222,12 +224,13 @@ export const DiaryPreviewCard = ({
                       <DropdownMenuItem
                         className="justify-start"
                         disabled={isSharing}
-                        onSelect={() => {
-                          void copyShareLink();
+                        onSelect={(event) => {
+                          event.preventDefault();
+                          setCopiedId(null);
+                          void copyShareLink(() => setCopiedId(diary.id));
                         }}
                       >
-                        <Link />
-                        リンクをコピー
+                        <CopyLinkLabel copied={copiedId === diary.id} />
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
                       <DropdownMenuLabel className="text-xs font-normal text-muted-foreground">
