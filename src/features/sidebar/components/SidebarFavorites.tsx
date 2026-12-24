@@ -1,4 +1,5 @@
 import { ChevronDown, Loader2, MessageSquareDashed } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -22,7 +23,10 @@ import { PATHS } from "@/constants/path";
 
 import { useFetchFavoriteDiaries } from "../hooks/useFetchFavoriteDiaries";
 
+const FavoriteItem = motion.create(SidebarMenuSubItem);
+
 export const SidebarFavorites = () => {
+  const reduced = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const { isMobile, setOpenMobile } = useSidebar();
   const { favoriteDiaries, isLoading, isLoadingMore, hasMore, loadMore } =
@@ -57,22 +61,38 @@ export const SidebarFavorites = () => {
                     <SidebarMenuSkeleton />
                   </SidebarMenuItem>
                 ))
-              ) : favoriteDiaries.length > 0 ? (
+              ) : (
                 <>
-                  {favoriteDiaries.map((diary) => (
-                    <SidebarMenuSubItem key={diary.sharedDiaryId}>
-                      <SidebarMenuButton asChild>
-                        <Link
-                          to={`${PATHS.sharedDiary.path}/${diary.sharedDiaryId}`}
-                          onClick={handleNavigation}
-                        >
-                          <span className="truncate text-xs">
-                            {diary.title}
-                          </span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuSubItem>
-                  ))}
+                  <AnimatePresence initial={false}>
+                    {favoriteDiaries.map((diary) => (
+                      <FavoriteItem
+                        key={diary.sharedDiaryId}
+                        initial={
+                          reduced ? false : { opacity: 0, height: 0, x: -6 }
+                        }
+                        animate={{ opacity: 1, height: "auto", x: 0 }}
+                        exit={
+                          reduced ? undefined : { opacity: 0, height: 0, x: -6 }
+                        }
+                        transition={{
+                          duration: reduced ? 0 : 0.18,
+                          ease: "easeOut",
+                        }}
+                        className="overflow-clip"
+                      >
+                        <SidebarMenuButton asChild>
+                          <Link
+                            to={`${PATHS.sharedDiary.path}/${diary.sharedDiaryId}`}
+                            onClick={handleNavigation}
+                          >
+                            <span className="truncate text-xs">
+                              {diary.title}
+                            </span>
+                          </Link>
+                        </SidebarMenuButton>
+                      </FavoriteItem>
+                    ))}
+                  </AnimatePresence>
                   {hasMore && (
                     <SidebarMenuItem>
                       <SidebarMenuButton
@@ -92,12 +112,13 @@ export const SidebarFavorites = () => {
                       </SidebarMenuButton>
                     </SidebarMenuItem>
                   )}
+                  {favoriteDiaries.length === 0 && (
+                    <div className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground">
+                      <MessageSquareDashed size={18} />
+                      <p>お気に入りはありません</p>
+                    </div>
+                  )}
                 </>
-              ) : (
-                <div className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground">
-                  <MessageSquareDashed size={18} />
-                  <p>お気に入りはありません</p>
-                </div>
               )}
             </SidebarMenuSub>
           </SidebarGroupContent>

@@ -1,5 +1,6 @@
 import { format } from "date-fns";
 import { ChevronLeft } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import { DiaryCardSkeleton } from "@/components/shared/diary/DiaryCardSkeleton";
@@ -7,10 +8,10 @@ import { Button } from "@/components/ui/button";
 import { FadeContent } from "@/components/ui/fade-content";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
+import type { DiaryDetailNavigationState } from "@/types/diary/navigation";
 
 import { useFetchDiary } from "../hooks/useFetchDiary";
 import { useDiaryDetailStore } from "../provider/diaryDetailContext";
-import type { DiaryDetailNavigationState } from "../types";
 import { DiaryPreviewCard } from "./DiaryPreviewCard";
 import { EmptyDiaries } from "./EmptyDiaries";
 
@@ -33,6 +34,15 @@ export const DiariesView = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const returnTo = getReturnTo(location.state);
+  const reduced = useReducedMotion();
+  const state = location.state as DiaryDetailNavigationState | null;
+  const selectedId =
+    returnTo && typeof state?.diaryId === "string" ? state.diaryId : null;
+  const transitionName =
+    selectedId && !reduced ? `diary-${CSS.escape(selectedId)}` : undefined;
+  const illustrationIds = Array.isArray(state?.illustrationIds)
+    ? state.illustrationIds
+    : [];
 
   return (
     <div
@@ -66,7 +76,12 @@ export const DiariesView = () => {
       </div>
       <div>
         {isLoading ? (
-          <div role="status" aria-label="日記を読み込み中" aria-busy="true">
+          <div
+            style={{ viewTransitionName: transitionName }}
+            role="status"
+            aria-label="日記を読み込み中"
+            aria-busy="true"
+          >
             <span className="sr-only">日記を読み込み中です</span>
             <DiaryCardSkeleton showActions />
           </div>
@@ -77,18 +92,40 @@ export const DiariesView = () => {
               再試行
             </Button>
           </div>
-        ) : diaries.length > 0 ? (
-          <FadeContent key={format(date, "yyyy-MM-dd")} className="space-y-4">
-            {diaries.map((diary) => (
-              <DiaryPreviewCard
-                key={diary.id}
-                diary={diary}
-                onCompleted={refetch}
-              />
-            ))}
-          </FadeContent>
         ) : (
-          <EmptyDiaries />
+          <FadeContent key={format(date, "yyyy-MM-dd")}>
+            <AnimatePresence initial={false}>
+              {diaries.map((diary) => (
+                <motion.div
+                  key={diary.id}
+                  style={{
+                    viewTransitionName:
+                      diary.id === selectedId ? transitionName : undefined,
+                  }}
+                  className="origin-top not-last:pb-4"
+                  exit={
+                    reduced
+                      ? undefined
+                      : {
+                          opacity: 0,
+                          scale: 0.96,
+                          height: 0,
+                          paddingBottom: 0,
+                          overflow: "hidden",
+                        }
+                  }
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                >
+                  <DiaryPreviewCard
+                    diary={diary}
+                    illustrationIds={illustrationIds}
+                    onCompleted={refetch}
+                  />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+            {diaries.length === 0 && <EmptyDiaries />}
+          </FadeContent>
         )}
       </div>
     </div>

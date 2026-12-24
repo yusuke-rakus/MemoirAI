@@ -209,7 +209,7 @@ describe("useCreateDiary", () => {
     mocks.generateTitle.mockReturnValue(title.promise);
     mocks.add.mockReturnValue(add.promise);
     const { result } = renderHook(() => useCreateDiary());
-    let savePromise!: Promise<void>;
+    let savePromise!: Promise<string[]>;
 
     await act(async () => {
       savePromise = result.current.onSave("standard");
@@ -253,7 +253,7 @@ describe("useCreateDiary", () => {
     mocks.generateIllustration.mockReturnValue(illustration.promise);
     mocks.add.mockReturnValue(add.promise);
     const { result } = renderHook(() => useCreateDiary());
-    let savePromise!: Promise<void>;
+    let savePromise!: Promise<string[]>;
 
     await act(async () => {
       savePromise = result.current.onSave("illustrated");
@@ -391,7 +391,9 @@ describe("useCreateDiary", () => {
     const { result } = renderHook(() => useCreateDiary());
 
     await act(async () => {
-      await result.current.onSave("illustrated");
+      await expect(result.current.onSave("illustrated")).resolves.toEqual([
+        "generated.png",
+      ]);
     });
 
     expect(mocks.upload).toHaveBeenCalledTimes(2);

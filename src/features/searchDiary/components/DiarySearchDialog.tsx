@@ -283,7 +283,12 @@ export const DiarySearchDialog = () => {
           </div>
           <div
             id={resultsId}
-            className="p-3"
+            key={sharedSearch.diary?.id ?? debouncedQuery}
+            className={cn(
+              "p-3",
+              (canOpenResult || canOpenShared) &&
+                "motion-safe:animate-in motion-safe:duration-150 motion-safe:fade-in",
+            )}
             role="listbox"
             aria-label="検索結果"
           >

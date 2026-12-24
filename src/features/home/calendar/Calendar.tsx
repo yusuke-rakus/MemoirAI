@@ -208,7 +208,7 @@ export const Calendar = ({
             "cursor-pointer duration-300 hover:bg-muted/50",
             selectedDate &&
               isSameDay(arg.date, selectedDate) &&
-              "bg-primary/10",
+              "diary-selected-day",
           )
         }
         dayCellContent={(arg) =>

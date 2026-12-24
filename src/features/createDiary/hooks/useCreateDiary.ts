@@ -188,7 +188,7 @@ export const useCreateDiary = () => {
   const { cards } = useDiaryCard();
 
   const createDiaries = useCallback(
-    async (diaries: Diary[], saveMode: DiarySaveMode): Promise<void> => {
+    async (diaries: Diary[], saveMode: DiarySaveMode): Promise<string[]> => {
       if (!localUser?.uid) throw new Error("No authenticated user");
       assertDiarySaveModeAvailable(saveMode);
       if (
@@ -276,6 +276,9 @@ export const useCreateDiary = () => {
             await DiaryClient.add(payload);
             return {
               uid: payload.uid,
+              illustrationId: illustrationFile
+                ? uploadedImages[0]?.id
+                : undefined,
               memoryPromise,
             };
           } catch (error) {
@@ -304,6 +307,9 @@ export const useCreateDiary = () => {
           queryKey: diaryQueryKeys.all(localUser.uid),
           refetchType: "all",
         });
+        return createdDiaries.flatMap(({ illustrationId }) =>
+          illustrationId ? [illustrationId] : [],
+        );
       } finally {
         setCreationProgress(null);
       }
