@@ -254,7 +254,7 @@ export const NewDiaryView = () => {
               <AnimatedContent key={card.id}>
                 <Card
                   className={cn(
-                    "relative gap-3 py-4",
+                    "relative gap-3 py-4 transition-[background-color,box-shadow] duration-150",
                     draggingCardId === card.id &&
                       "bg-accent/30 ring-2 ring-primary/60",
                   )}

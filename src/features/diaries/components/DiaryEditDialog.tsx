@@ -1,12 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
 import { CalendarIcon, ImagePlus, X } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { DiaryMarkdownEditor } from "@/components/shared/diary/DiaryMarkdownEditor";
+import { AnimatedItem } from "@/components/ui/animated-item";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -186,6 +188,7 @@ export const DiaryEditDialog = ({
       <Dialog open={isOpen} onOpenChange={handleOpenChange}>
         <DialogContent
           ref={dialogRef}
+          aria-describedby={undefined}
           className="max-h-[90vh] overflow-y-auto sm:max-w-2xl"
         >
           <DialogHeader>
@@ -321,10 +324,10 @@ export const DiaryEditDialog = ({
                     画像を追加
                   </Button>
                 </div>
-                {imageCount > 0 && (
-                  <div className="flex flex-wrap gap-3 pt-2">
+                <div className="flex flex-wrap gap-3 not-empty:pt-2 empty:hidden">
+                  <AnimatePresence initial={false}>
                     {retainedImages.map((image, index) => (
-                      <div
+                      <AnimatedItem
                         key={image.id}
                         className="relative h-24 w-24 overflow-hidden rounded-md border bg-muted"
                       >
@@ -344,10 +347,10 @@ export const DiaryEditDialog = ({
                         >
                           <X className="h-3.5 w-3.5" />
                         </Button>
-                      </div>
+                      </AnimatedItem>
                     ))}
                     {newImages.map((image, index) => (
-                      <div
+                      <AnimatedItem
                         key={image.id}
                         className="relative h-24 w-24 overflow-hidden rounded-md border bg-muted"
                       >
@@ -367,10 +370,10 @@ export const DiaryEditDialog = ({
                         >
                           <X className="h-3.5 w-3.5" />
                         </Button>
-                      </div>
+                      </AnimatedItem>
                     ))}
-                  </div>
-                )}
+                  </AnimatePresence>
+                </div>
               </FormItem>
               <DialogFooter className="flex-row gap-2 sm:gap-0">
                 <Button
