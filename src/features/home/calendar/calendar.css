@@ -44,3 +44,26 @@
 .fc .fc-daygrid-day-frame {
   overflow: hidden;
 }
+
+.fc .diary-selected-day .fc-daygrid-day-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in oklab, var(--primary) 14%, transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fc .diary-selected-day .fc-daygrid-day-frame::before {
+    animation: select-day 200ms ease-out;
+  }
+
+  @keyframes select-day {
+    from {
+      clip-path: circle(0%);
+    }
+    to {
+      clip-path: circle(75%);
+    }
+  }
+}
