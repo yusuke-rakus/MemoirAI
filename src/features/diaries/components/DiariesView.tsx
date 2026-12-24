@@ -40,6 +40,9 @@ export const DiariesView = () => {
     returnTo && typeof state?.diaryId === "string" ? state.diaryId : null;
   const transitionName =
     selectedId && !reduced ? `diary-${CSS.escape(selectedId)}` : undefined;
+  const illustrationIds = Array.isArray(state?.illustrationIds)
+    ? state.illustrationIds
+    : [];
 
   return (
     <div
@@ -115,6 +118,7 @@ export const DiariesView = () => {
                 >
                   <DiaryPreviewCard
                     diary={diary}
+                    illustrationIds={illustrationIds}
                     onCompleted={refetch}
                   />
                 </motion.div>

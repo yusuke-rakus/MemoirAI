@@ -1,5 +1,4 @@
 import { format } from "date-fns";
-import { CircleCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   Navigate,
@@ -10,6 +9,7 @@ import {
 import { toast } from "sonner";
 
 import { LoadingScreen } from "@/components/shared/common/LoadingScreen";
+import { DiaryIllustration } from "@/components/shared/diary/DiaryIllustration";
 import { DiaryMarkdown } from "@/components/shared/diary/DiaryMarkdown";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,6 +21,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DrawnCheck } from "@/components/ui/drawn-check";
 import { FadeContent } from "@/components/ui/fade-content";
 import { Label } from "@/components/ui/label";
 import { PATHS } from "@/constants/path";
@@ -150,7 +151,7 @@ const GuestDiaryView = () => {
             tabIndex={-1}
             className="flex items-center gap-2 !text-xl leading-tight font-semibold sm:!text-2xl"
           >
-            <CircleCheck aria-hidden="true" className="size-5 shrink-0" />
+            <DrawnCheck />
             このブラウザに日記を保存しました
           </h1>
         ) : (
@@ -190,13 +191,12 @@ const GuestDiaryView = () => {
               </p>
               <h2 className="text-xl font-semibold">{guest.diary.title}</h2>
               {previewUrl && (
-                <FadeContent>
-                  <img
-                    src={previewUrl}
-                    alt="日記の本文から生成したイラスト"
-                    className="mx-auto aspect-[4/3] w-full max-w-lg rounded-lg object-contain"
-                  />
-                </FadeContent>
+                <DiaryIllustration
+                  key={previewUrl}
+                  src={previewUrl}
+
+                  className="mx-auto aspect-[4/3] w-full max-w-lg rounded-lg object-contain"
+                />
               )}
               <DiaryMarkdown>{guest.diary.content}</DiaryMarkdown>
               <div className="space-y-2 border-t pt-4">

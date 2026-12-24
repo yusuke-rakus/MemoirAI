@@ -46,6 +46,7 @@
 - path・表示名・icon: `src/constants/path.ts`
 - sidebar: `src/features/sidebar/components/SidebarNavigation.tsx`
 - home tab: `src/features/home/constants/views.tsx`
-- detail return state: `src/features/diaries/types.ts`
+- [日別一覧への遷移情報](../../../src/types/diary/navigation.ts)には、月一覧・カレンダーからの戻り先と選択した日記ID、または作成時に生成したイラストの画像IDを渡します。
+- [App](../../../src/App.tsx) でルートの `navigate` を [TransitionNavigation](../../../src/contexts/TransitionNavigation.ts) に渡し、一覧から日別一覧への遷移と保存後の遷移で View Transitions を使います。非対応環境や視差効果を減らす設定では通常の遷移になります。
 
 catch-all 404は`NotFoundPage`で扱います。route-level `errorElement`、loader / action、共通URL schemaはありません。

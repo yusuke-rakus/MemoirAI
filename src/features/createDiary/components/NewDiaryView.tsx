@@ -1,8 +1,7 @@
 import { format } from "date-fns";
 import { Plus, X } from "lucide-react";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import { type DragEvent, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 import { AnimatedContent } from "@/components/ui/animated-content";
@@ -16,10 +15,12 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { DrawnCheck } from "@/components/ui/drawn-check";
 import { Label } from "@/components/ui/label";
 import { MAX_DIARY_IMAGE_COUNT } from "@/constants/diaryImages";
 import { PATHS } from "@/constants/path";
 import { useLocalUser } from "@/contexts/LocalUserContext";
+import { useTransitionNavigate } from "@/contexts/TransitionNavigation";
 import { useShortcut } from "@/hooks/useShortcut";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,8 @@ import { DiaryCardEditor } from "./editor/DiaryCardEditor";
 
 export const NewDiaryView = () => {
   const { localUser } = useLocalUser();
-  const navigate = useNavigate();
+  const navigate = useTransitionNavigate();
+  const reduced = useReducedMotion();
   const { date } = useDiaryDetailStore();
   const dateKey = format(date, "yyyy-MM-dd");
   const writingPrompt = useDiaryWritingPrompt();
@@ -142,9 +144,10 @@ export const NewDiaryView = () => {
     }
 
     savePending.current = true;
+    let illustrationIds: string[];
     try {
       try {
-        await onSave(saveMode);
+        illustrationIds = await onSave(saveMode);
       } catch (error) {
         setSaveError(getDiarySaveErrorMessage(error));
         return;
@@ -157,8 +160,11 @@ export const NewDiaryView = () => {
         console.error("Failed to clear draft after saving diary", error);
         toast.error("日記は保存しましたが、下書きを削除できませんでした。");
       }
-      toast.success("日記を作成しました🎊");
-      navigate(`${PATHS.diaries.path}/${dateKey}`);
+      toast.success("日記を作成しました🎊", { icon: <DrawnCheck /> });
+      navigate(`${PATHS.diaries.path}/${dateKey}`, {
+        state: { illustrationIds },
+        viewTransition: !reduced,
+      });
     } finally {
       savePending.current = false;
       setIsFinishing(false);

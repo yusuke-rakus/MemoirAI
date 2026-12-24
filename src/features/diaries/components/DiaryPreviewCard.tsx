@@ -60,11 +60,13 @@ import { DiaryUnshareDialog } from "./DiaryUnshareDialog";
 
 type DiaryPreviewCardProps = {
   diary: Diary;
+  illustrationIds: string[];
   onCompleted: () => Promise<void>;
 };
 
 export const DiaryPreviewCard = ({
   diary,
+  illustrationIds,
   onCompleted,
 }: DiaryPreviewCardProps) => {
   const navigate = useNavigate();
@@ -159,7 +161,10 @@ export const DiaryPreviewCard = ({
       >
         {hasImages && (
           <CardContent className="px-0 pb-0">
-            <DiaryImageGrid images={diary.images} />
+            <DiaryImageGrid
+              images={diary.images}
+              illustrationIds={illustrationIds}
+            />
           </CardContent>
         )}
         {headerTheme && (
